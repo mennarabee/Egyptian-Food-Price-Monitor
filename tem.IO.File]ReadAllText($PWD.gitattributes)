@@ -1,0 +1,91 @@
+.gitattributes:1: trailing whitespace.
+[32m+[m[32m# Preserve raw FAO files exactly as received[m[41m[m
+.gitattributes:2: trailing whitespace.
+[32m+[m[32mdata/raw/*.csv -text[m[41m[m
+.gitattributes:3: trailing whitespace.
+[32m+[m[41m[m
+.gitattributes:4: trailing whitespace.
+[32m+[m[32m# Normalize Python and text files to LF[m[41m[m
+.gitattributes:5: trailing whitespace.
+[32m+[m[32m*.py text eol=lf[m[41m[m
+.gitattributes:6: trailing whitespace.
+[32m+[m[32m*.md text eol=lf[m[41m[m
+data/raw/MANIFEST.csv:1: trailing whitespace.
+[32m+[m[32m﻿file_name,file_path,source_url,retrieved_at_utc,manifest_created_utc,file_size_bytes,sha256,row_count,column_count,skiprows_used,notes[m[41m[m
+data/raw/MANIFEST.csv:2: trailing whitespace.
+[32m+[m[32mfao_raw_kg.csv,data/raw/fao_raw_kg.csv,https://fpma.fao.org/giews/fpmat4/#/dashboard/tool/domestic,2026-11-29T16:10:20+00:00,2026-11-29T17:07:56+00:00,12140,f50fb5b503c6c5cdeaac892ab12d78dc745a6a4532a60b802824ed16b13c1537,142,12,0,"Egypt, RETAIL, National Average; 10 series in EGP/Kg; monthly; period 'All'."[m[41m[m
+data/raw/MANIFEST.csv:3: trailing whitespace.
+[32m+[m[32mfao_raw_unit.csv,data/raw/fao_raw_unit.csv,https://fpma.fao.org/giews/fpmat4/#/dashboard/tool/domestic,2026-11-29T16:10:20+00:00,2026-11-29T17:07:56+00:00,3564,20556a1ee30b6dc5b2c1c358f2545946150849d1a557f062f154a91adc277e1b,118,4,0,"Egypt, RETAIL, National Average; Chicken and Eggs in EGP/1 unit; monthly; period 'All'."[m[41m[m
+data/raw/MANIFEST.csv:4: trailing whitespace.
+[32m+[m[32mfao_raw_liter.csv,data/raw/fao_raw_liter.csv,https://fpma.fao.org/giews/fpmat4/#/dashboard/tool/domestic,2026-11-29T16:10:20+00:00,2026-11-29T17:07:56+00:00,2851,6af46cc89bcbce88c7dd14f5cce5aa20b24a5beb2c99e9df8197b70ce3d8d2a4,118,3,0,"Egypt, RETAIL, National Average; Milk in EGP/Liter; monthly; period 'All'."[m[41m[m
+data/raw/MANIFEST.csv:5: trailing whitespace.
+[32m+[m[32mfao_series_catalog.csv,data/raw/fao_series_catalog.csv,https://fpma.fao.org/giews/fpmat4/#/dashboard/tool/domestic,2026-11-29T16:10:20+00:00,2026-11-29T17:07:56+00:00,1249,85fbf685a1edcb76b82cbc50ff63b662167a8427795b886e18a0615212050038,13,9,0,"List of the 13 Egypt series with coverage periods (metadata only, no prices)."[m[41m[m
+reports/column_dtypes.csv:1: trailing whitespace.
+[32m+[m[32m﻿source_file,column,dtype[m[41m[m
+reports/column_dtypes.csv:2: trailing whitespace.
+[32m+[m[32mfao_raw_kg.csv,iso3_country_code,string[m[41m[m
+reports/column_dtypes.csv:3: trailing whitespace.
+[32m+[m[32mfao_raw_kg.csv,Date,str[m[41m[m
+reports/column_dtypes.csv:4: trailing whitespace.
+[32m+[m[32mfao_raw_kg.csv,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",float64[m[41m[m
+reports/column_dtypes.csv:5: trailing whitespace.
+[32m+[m[32mfao_raw_kg.csv,"Egypt, RETAIL, National Average, Beef meat, EGP/Kg",float64[m[41m[m
+reports/column_dtypes.csv:6: trailing whitespace.
+[32m+[m[32mfao_raw_kg.csv,"Egypt, RETAIL, National Average, Onions, EGP/Kg",float64[m[41m[m
+reports/column_dtypes.csv:7: trailing whitespace.
+[32m+[m[32mfao_raw_kg.csv,"Egypt, RETAIL, National Average, Potatoes, EGP/Kg",float64[m[41m[m
+reports/column_dtypes.csv:8: trailing whitespace.
+[32m+[m[32mfao_raw_kg.csv,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",float64[m[41m[m
+reports/column_dtypes.csv:9: trailing whitespace.
+[32m+[m[32mfao_raw_kg.csv,"Egypt, RETAIL, National Average, Rice (unpackaged), EGP/Kg",float64[m[41m[m
+reports/column_dtypes.csv:10: trailing whitespace.
+[32m+[m[32mfao_raw_kg.csv,"Egypt, RETAIL, National Average, Sugar, EGP/Kg",float64[m[41m[m
+reports/column_dtypes.csv:11: trailing whitespace.
+[32m+[m[32mfao_raw_kg.csv,"Egypt, RETAIL, National Average, Tomatoes, EGP/Kg",float64[m[41m[m
+reports/column_dtypes.csv:12: trailing whitespace.
+[32m+[m[32mfao_raw_kg.csv,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",float64[m[41m[m
+reports/column_dtypes.csv:13: trailing whitespace.
+[32m+[m[32mfao_raw_kg.csv,"Egypt, RETAIL, National Average, Wheat (flour), EGP/Kg",float64[m[41m[m
+reports/column_dtypes.csv:14: trailing whitespace.
+[32m+[m[32mfao_raw_unit.csv,iso3_country_code,string[m[41m[m
+reports/column_dtypes.csv:15: trailing whitespace.
+[32m+[m[32mfao_raw_unit.csv,Date,str[m[41m[m
+reports/column_dtypes.csv:16: trailing whitespace.
+[32m+[m[32mfao_raw_unit.csv,"Egypt, RETAIL, National Average, Chicken, EGP/1 unit",float64[m[41m[m
+reports/column_dtypes.csv:17: trailing whitespace.
+[32m+[m[32mfao_raw_unit.csv,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",float64[m[41m[m
+reports/column_dtypes.csv:18: trailing whitespace.
+[32m+[m[32mfao_raw_liter.csv,iso3_country_code,string[m[41m[m
+reports/column_dtypes.csv:19: trailing whitespace.
+[32m+[m[32mfao_raw_liter.csv,Date,str[m[41m[m
+reports/column_dtypes.csv:20: trailing whitespace.
+[32m+[m[32mfao_raw_liter.csv,"Egypt, RETAIL, National Average, Milk, EGP/Liter",float64[m[41m[m
+reports/file_profile.csv:1: trailing whitespace.
+[32m+[m[32m﻿file,skiprows,rows,columns,date_min,date_max,invalid_dates,duplicate_dates,exact_duplicate_rows,months_missing_in_range,all_empty_rows,iso3_non_null[m[41m[m
+reports/file_profile.csv:2: trailing whitespace.
+[32m+[m[32mfao_raw_kg.csv,0,142,12,2015-01-01,2026-10-01,0,0,0,0,1,0[m[41m[m
+reports/file_profile.csv:3: trailing whitespace.
+[32m+[m[32mfao_raw_unit.csv,0,118,4,2017-01-01,2026-10-01,0,0,0,0,1,0[m[41m[m
+reports/file_profile.csv:4: trailing whitespace.
+[32m+[m[32mfao_raw_liter.csv,0,118,3,2017-01-01,2026-10-01,0,0,0,0,0,0[m[41m[m
+reports/series_profile.csv:1: trailing whitespace.
+[32m+[m[32m﻿source_file,series_column,country,price_type,market,commodity,currency,unit,rows,non_missing,missing,missing_pct,first_valid_date,last_valid_date,min,median,max,non_positive,internal_gaps[m[41m[m
+reports/series_profile.csv:2: trailing whitespace.
+[32m+[m[32mfao_raw_kg.csv,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",Egypt,RETAIL,National Average,Bananas,EGP,Kg,142,69,73,51.41,2020-10-01,2026-10-01,10.03,15.95,40.7,0,4[m[41m[m
+reports/series_profile.csv:3: trailing whitespace.
+[32m+[m[32mfao_raw_kg.csv,"Egypt, RETAIL, National Average, Beef meat, EGP/Kg",Egypt,RETAIL,National Average,Beef meat,EGP,Kg,142,132,10,7.04,2015-10-01,2026-10-01,82.4,148.99,453.04,0,1[m[41m[m
+reports/series_profile.csv:4: trailing whitespace.
+[32m+[m[32mfao_raw_kg.csv,"Egypt, RETAIL, National Average, Onions, EGP/Kg",Egypt,RETAIL,National Average,Onions,EGP,Kg,142,57,85,59.86,2021-05-01,2026-10-01,4.12,15.4,35.85,0,9[m[41m[m
+reports/series_profile.csv:5: trailing whitespace.
+[32m+[m[32mfao_raw_kg.csv,"Egypt, RETAIL, National Average, Potatoes, EGP/Kg",Egypt,RETAIL,National Average,Potatoes,EGP,Kg,142,140,2,1.41,2015-01-01,2026-10-01,2.3,8.27,26.29,0,2[m[41m[m
+reports/series_profile.csv:6: trailing whitespace.
+[32m+[m[32mfao_raw_kg.csv,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,142,118,24,16.9,2017-01-01,2026-10-01,10.25,17.28,41.89,0,0[m[41m[m
+reports/series_profile.csv:7: trailing whitespace.
+[32m+[m[32mfao_raw_kg.csv,"Egypt, RETAIL, National Average, Rice (unpackaged), EGP/Kg",Egypt,RETAIL,National Average,Rice (unpackaged),EGP,Kg,142,141,1,0.7,2015-01-01,2026-10-01,3.9,9.96,33.6,0,1[m[41m[m
+reports/series_profile.csv:8: trailing whitespace.
+[32m+[m[32mfao_raw_kg.csv,"Egypt, RETAIL, National Average, Sugar, EGP/Kg",Egypt,RETAIL,National Average,Sugar,EGP,Kg,142,141,1,0.7,2015-01-01,2026-10-01,5.0,14.01,46.1,0,1[m[41m[m
+reports/series_profile.csv:9: trailing whitespace.
+[32m+[m[32mfao_raw_kg.csv,"Egypt, RETAIL, National Average, Tomatoes, EGP/Kg",Egypt,RETAIL,National Average,Tomatoes,EGP,Kg,142,140,2,1.41,2015-01-01,2026-10-01,2.5,6.85,33.7,0,2[m[41m[m
+reports/series_profile.csv:10: trailing whitespace.
+[32m+[m[32mfao_raw_kg.csv,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",Egypt,RETAIL,National Average,Wheat,EGP,Kg,142,69,73,51.41,2020-10-01,2026-10-01,7.03,23.25,29.64,0,4[m[41m[m
+rep

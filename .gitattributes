@@ -1,0 +1,7 @@
+# Preserve raw FAO files exactly as received
+data/raw/*.csv -text
+
+# Normalize Python and text files to LF
+*.py text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
