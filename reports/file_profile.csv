@@ -1,0 +1,4 @@
+﻿file,skiprows,rows,columns,date_min,date_max,invalid_dates,duplicate_dates,exact_duplicate_rows,months_missing_in_range,all_empty_rows,iso3_non_null
+fao_raw_kg.csv,0,142,12,2015-01-01,2026-10-01,0,0,0,0,1,0
+fao_raw_unit.csv,0,118,4,2017-01-01,2026-10-01,0,0,0,0,1,0
+fao_raw_liter.csv,0,118,3,2017-01-01,2026-10-01,0,0,0,0,0,0
