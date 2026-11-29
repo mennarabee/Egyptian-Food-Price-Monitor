@@ -1,0 +1,20 @@
+﻿source_file,column,dtype
+fao_raw_kg.csv,iso3_country_code,string
+fao_raw_kg.csv,Date,str
+fao_raw_kg.csv,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",float64
+fao_raw_kg.csv,"Egypt, RETAIL, National Average, Beef meat, EGP/Kg",float64
+fao_raw_kg.csv,"Egypt, RETAIL, National Average, Onions, EGP/Kg",float64
+fao_raw_kg.csv,"Egypt, RETAIL, National Average, Potatoes, EGP/Kg",float64
+fao_raw_kg.csv,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",float64
+fao_raw_kg.csv,"Egypt, RETAIL, National Average, Rice (unpackaged), EGP/Kg",float64
+fao_raw_kg.csv,"Egypt, RETAIL, National Average, Sugar, EGP/Kg",float64
+fao_raw_kg.csv,"Egypt, RETAIL, National Average, Tomatoes, EGP/Kg",float64
+fao_raw_kg.csv,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",float64
+fao_raw_kg.csv,"Egypt, RETAIL, National Average, Wheat (flour), EGP/Kg",float64
+fao_raw_unit.csv,iso3_country_code,string
+fao_raw_unit.csv,Date,str
+fao_raw_unit.csv,"Egypt, RETAIL, National Average, Chicken, EGP/1 unit",float64
+fao_raw_unit.csv,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",float64
+fao_raw_liter.csv,iso3_country_code,string
+fao_raw_liter.csv,Date,str
+fao_raw_liter.csv,"Egypt, RETAIL, National Average, Milk, EGP/Liter",float64
