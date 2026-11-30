@@ -1,0 +1,14 @@
+country,price_type,market,commodity,currency,unit,source_column,source_file
+Egypt,RETAIL,National Average,Bananas,EGP,Kg,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",fao_raw_kg.csv
+Egypt,RETAIL,National Average,Beef meat,EGP,Kg,"Egypt, RETAIL, National Average, Beef meat, EGP/Kg",fao_raw_kg.csv
+Egypt,RETAIL,National Average,Onions,EGP,Kg,"Egypt, RETAIL, National Average, Onions, EGP/Kg",fao_raw_kg.csv
+Egypt,RETAIL,National Average,Potatoes,EGP,Kg,"Egypt, RETAIL, National Average, Potatoes, EGP/Kg",fao_raw_kg.csv
+Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",fao_raw_kg.csv
+Egypt,RETAIL,National Average,Rice (unpackaged),EGP,Kg,"Egypt, RETAIL, National Average, Rice (unpackaged), EGP/Kg",fao_raw_kg.csv
+Egypt,RETAIL,National Average,Sugar,EGP,Kg,"Egypt, RETAIL, National Average, Sugar, EGP/Kg",fao_raw_kg.csv
+Egypt,RETAIL,National Average,Tomatoes,EGP,Kg,"Egypt, RETAIL, National Average, Tomatoes, EGP/Kg",fao_raw_kg.csv
+Egypt,RETAIL,National Average,Wheat,EGP,Kg,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",fao_raw_kg.csv
+Egypt,RETAIL,National Average,Wheat (flour),EGP,Kg,"Egypt, RETAIL, National Average, Wheat (flour), EGP/Kg",fao_raw_kg.csv
+Egypt,RETAIL,National Average,Milk,EGP,Liter,"Egypt, RETAIL, National Average, Milk, EGP/Liter",fao_raw_liter.csv
+Egypt,RETAIL,National Average,Chicken,EGP,1 unit,"Egypt, RETAIL, National Average, Chicken, EGP/1 unit",fao_raw_unit.csv
+Egypt,RETAIL,National Average,Eggs,EGP,1 unit,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",fao_raw_unit.csv
