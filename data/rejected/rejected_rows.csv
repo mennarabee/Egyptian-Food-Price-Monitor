@@ -1,0 +1,323 @@
+raw_row_id,iso3_country_code,Date,source_column,price,source_file,raw_price,raw_date,raw_country_code,country,price_type,market,commodity,currency,unit,_merge,missing_type,reject_reason
+74,,2020-09-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,09/01/2020,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+75,,2020-08-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,08/01/2020,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+76,,2020-07-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,07/01/2020,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+77,,2020-06-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,06/01/2020,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+78,,2020-05-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,05/01/2020,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+79,,2020-04-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,04/01/2020,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+80,,2020-03-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,03/01/2020,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+81,,2020-02-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,02/01/2020,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+82,,2020-01-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,01/01/2020,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+83,,2019-12-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,12/01/2019,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+84,,2019-11-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,11/01/2019,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+85,,2019-10-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,10/01/2019,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+86,,2019-09-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,09/01/2019,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+87,,2019-08-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,08/01/2019,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+88,,2019-07-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,07/01/2019,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+89,,2019-06-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,06/01/2019,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+90,,2019-05-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,05/01/2019,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+91,,2019-04-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,04/01/2019,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+92,,2019-03-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,03/01/2019,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+93,,2019-02-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,02/01/2019,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+94,,2019-01-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,01/01/2019,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+95,,2018-12-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,12/01/2018,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+96,,2018-11-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,11/01/2018,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+97,,2018-10-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,10/01/2018,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+98,,2018-09-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,09/01/2018,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+99,,2018-08-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,08/01/2018,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+100,,2018-07-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,07/01/2018,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+101,,2018-06-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,06/01/2018,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+102,,2018-05-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,05/01/2018,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+103,,2018-04-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,04/01/2018,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+104,,2018-03-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,03/01/2018,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+105,,2018-02-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,02/01/2018,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+106,,2018-01-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,01/01/2018,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+107,,2017-12-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,12/01/2017,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+108,,2017-11-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,11/01/2017,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+109,,2017-10-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,10/01/2017,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+110,,2017-09-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,09/01/2017,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+111,,2017-08-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,08/01/2017,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+112,,2017-07-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,07/01/2017,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+113,,2017-06-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,06/01/2017,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+114,,2017-05-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,05/01/2017,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+115,,2017-04-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,04/01/2017,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+116,,2017-03-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,03/01/2017,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+117,,2017-02-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,02/01/2017,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+118,,2017-01-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,01/01/2017,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+119,,2016-12-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,12/01/2016,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+120,,2016-11-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,11/01/2016,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+121,,2016-10-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,10/01/2016,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+122,,2016-09-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,09/01/2016,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+123,,2016-08-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,08/01/2016,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+124,,2016-07-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,07/01/2016,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+125,,2016-06-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,06/01/2016,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+126,,2016-05-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,05/01/2016,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+127,,2016-04-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,04/01/2016,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+128,,2016-03-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,03/01/2016,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+129,,2016-02-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,02/01/2016,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+130,,2016-01-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,01/01/2016,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+131,,2015-12-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,12/01/2015,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+132,,2015-11-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,11/01/2015,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+133,,2015-10-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,10/01/2015,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+134,,2015-09-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,09/01/2015,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+135,,2015-08-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,08/01/2015,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+136,,2015-07-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,07/01/2015,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+137,,2015-06-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,06/01/2015,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+138,,2015-05-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,05/01/2015,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+139,,2015-04-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,04/01/2015,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+140,,2015-03-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,03/01/2015,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+141,,2015-02-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,02/01/2015,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+142,,2015-01-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,01/01/2015,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,outside_coverage,outside_coverage
+134,,2015-09-01,"Egypt, RETAIL, National Average, Beef meat, EGP/Kg",,fao_raw_kg.csv,,09/01/2015,,Egypt,RETAIL,National Average,Beef meat,EGP,Kg,both,outside_coverage,outside_coverage
+135,,2015-08-01,"Egypt, RETAIL, National Average, Beef meat, EGP/Kg",,fao_raw_kg.csv,,08/01/2015,,Egypt,RETAIL,National Average,Beef meat,EGP,Kg,both,outside_coverage,outside_coverage
+136,,2015-07-01,"Egypt, RETAIL, National Average, Beef meat, EGP/Kg",,fao_raw_kg.csv,,07/01/2015,,Egypt,RETAIL,National Average,Beef meat,EGP,Kg,both,outside_coverage,outside_coverage
+137,,2015-06-01,"Egypt, RETAIL, National Average, Beef meat, EGP/Kg",,fao_raw_kg.csv,,06/01/2015,,Egypt,RETAIL,National Average,Beef meat,EGP,Kg,both,outside_coverage,outside_coverage
+138,,2015-05-01,"Egypt, RETAIL, National Average, Beef meat, EGP/Kg",,fao_raw_kg.csv,,05/01/2015,,Egypt,RETAIL,National Average,Beef meat,EGP,Kg,both,outside_coverage,outside_coverage
+139,,2015-04-01,"Egypt, RETAIL, National Average, Beef meat, EGP/Kg",,fao_raw_kg.csv,,04/01/2015,,Egypt,RETAIL,National Average,Beef meat,EGP,Kg,both,outside_coverage,outside_coverage
+140,,2015-03-01,"Egypt, RETAIL, National Average, Beef meat, EGP/Kg",,fao_raw_kg.csv,,03/01/2015,,Egypt,RETAIL,National Average,Beef meat,EGP,Kg,both,outside_coverage,outside_coverage
+141,,2015-02-01,"Egypt, RETAIL, National Average, Beef meat, EGP/Kg",,fao_raw_kg.csv,,02/01/2015,,Egypt,RETAIL,National Average,Beef meat,EGP,Kg,both,outside_coverage,outside_coverage
+142,,2015-01-01,"Egypt, RETAIL, National Average, Beef meat, EGP/Kg",,fao_raw_kg.csv,,01/01/2015,,Egypt,RETAIL,National Average,Beef meat,EGP,Kg,both,outside_coverage,outside_coverage
+67,,2021-04-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,04/01/2021,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+68,,2021-03-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,03/01/2021,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+69,,2021-02-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,02/01/2021,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+70,,2021-01-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,01/01/2021,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+71,,2020-12-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,12/01/2020,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+72,,2020-11-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,11/01/2020,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+73,,2020-10-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,10/01/2020,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+74,,2020-09-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,09/01/2020,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+75,,2020-08-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,08/01/2020,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+76,,2020-07-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,07/01/2020,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+77,,2020-06-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,06/01/2020,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+78,,2020-05-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,05/01/2020,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+79,,2020-04-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,04/01/2020,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+80,,2020-03-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,03/01/2020,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+81,,2020-02-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,02/01/2020,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+82,,2020-01-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,01/01/2020,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+83,,2019-12-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,12/01/2019,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+84,,2019-11-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,11/01/2019,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+85,,2019-10-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,10/01/2019,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+86,,2019-09-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,09/01/2019,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+87,,2019-08-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,08/01/2019,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+88,,2019-07-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,07/01/2019,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+89,,2019-06-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,06/01/2019,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+90,,2019-05-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,05/01/2019,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+91,,2019-04-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,04/01/2019,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+92,,2019-03-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,03/01/2019,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+93,,2019-02-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,02/01/2019,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+94,,2019-01-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,01/01/2019,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+95,,2018-12-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,12/01/2018,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+96,,2018-11-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,11/01/2018,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+97,,2018-10-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,10/01/2018,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+98,,2018-09-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,09/01/2018,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+99,,2018-08-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,08/01/2018,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+100,,2018-07-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,07/01/2018,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+101,,2018-06-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,06/01/2018,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+102,,2018-05-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,05/01/2018,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+103,,2018-04-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,04/01/2018,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+104,,2018-03-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,03/01/2018,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+105,,2018-02-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,02/01/2018,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+106,,2018-01-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,01/01/2018,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+107,,2017-12-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,12/01/2017,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+108,,2017-11-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,11/01/2017,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+109,,2017-10-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,10/01/2017,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+110,,2017-09-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,09/01/2017,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+111,,2017-08-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,08/01/2017,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+112,,2017-07-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,07/01/2017,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+113,,2017-06-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,06/01/2017,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+114,,2017-05-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,05/01/2017,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+115,,2017-04-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,04/01/2017,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+116,,2017-03-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,03/01/2017,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+117,,2017-02-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,02/01/2017,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+118,,2017-01-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,01/01/2017,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+119,,2016-12-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,12/01/2016,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+120,,2016-11-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,11/01/2016,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+121,,2016-10-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,10/01/2016,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+122,,2016-09-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,09/01/2016,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+123,,2016-08-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,08/01/2016,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+124,,2016-07-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,07/01/2016,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+125,,2016-06-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,06/01/2016,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+126,,2016-05-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,05/01/2016,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+127,,2016-04-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,04/01/2016,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+128,,2016-03-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,03/01/2016,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+129,,2016-02-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,02/01/2016,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+130,,2016-01-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,01/01/2016,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+131,,2015-12-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,12/01/2015,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+132,,2015-11-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,11/01/2015,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+133,,2015-10-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,10/01/2015,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+134,,2015-09-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,09/01/2015,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+135,,2015-08-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,08/01/2015,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+136,,2015-07-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,07/01/2015,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+137,,2015-06-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,06/01/2015,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+138,,2015-05-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,05/01/2015,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+139,,2015-04-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,04/01/2015,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+140,,2015-03-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,03/01/2015,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+141,,2015-02-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,02/01/2015,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+142,,2015-01-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,01/01/2015,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,outside_coverage,outside_coverage
+119,,2016-12-01,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",,fao_raw_kg.csv,,12/01/2016,,Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,both,outside_coverage,outside_coverage
+120,,2016-11-01,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",,fao_raw_kg.csv,,11/01/2016,,Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,both,outside_coverage,outside_coverage
+121,,2016-10-01,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",,fao_raw_kg.csv,,10/01/2016,,Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,both,outside_coverage,outside_coverage
+122,,2016-09-01,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",,fao_raw_kg.csv,,09/01/2016,,Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,both,outside_coverage,outside_coverage
+123,,2016-08-01,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",,fao_raw_kg.csv,,08/01/2016,,Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,both,outside_coverage,outside_coverage
+124,,2016-07-01,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",,fao_raw_kg.csv,,07/01/2016,,Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,both,outside_coverage,outside_coverage
+125,,2016-06-01,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",,fao_raw_kg.csv,,06/01/2016,,Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,both,outside_coverage,outside_coverage
+126,,2016-05-01,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",,fao_raw_kg.csv,,05/01/2016,,Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,both,outside_coverage,outside_coverage
+127,,2016-04-01,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",,fao_raw_kg.csv,,04/01/2016,,Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,both,outside_coverage,outside_coverage
+128,,2016-03-01,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",,fao_raw_kg.csv,,03/01/2016,,Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,both,outside_coverage,outside_coverage
+129,,2016-02-01,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",,fao_raw_kg.csv,,02/01/2016,,Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,both,outside_coverage,outside_coverage
+130,,2016-01-01,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",,fao_raw_kg.csv,,01/01/2016,,Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,both,outside_coverage,outside_coverage
+131,,2015-12-01,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",,fao_raw_kg.csv,,12/01/2015,,Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,both,outside_coverage,outside_coverage
+132,,2015-11-01,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",,fao_raw_kg.csv,,11/01/2015,,Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,both,outside_coverage,outside_coverage
+133,,2015-10-01,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",,fao_raw_kg.csv,,10/01/2015,,Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,both,outside_coverage,outside_coverage
+134,,2015-09-01,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",,fao_raw_kg.csv,,09/01/2015,,Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,both,outside_coverage,outside_coverage
+135,,2015-08-01,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",,fao_raw_kg.csv,,08/01/2015,,Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,both,outside_coverage,outside_coverage
+136,,2015-07-01,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",,fao_raw_kg.csv,,07/01/2015,,Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,both,outside_coverage,outside_coverage
+137,,2015-06-01,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",,fao_raw_kg.csv,,06/01/2015,,Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,both,outside_coverage,outside_coverage
+138,,2015-05-01,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",,fao_raw_kg.csv,,05/01/2015,,Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,both,outside_coverage,outside_coverage
+139,,2015-04-01,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",,fao_raw_kg.csv,,04/01/2015,,Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,both,outside_coverage,outside_coverage
+140,,2015-03-01,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",,fao_raw_kg.csv,,03/01/2015,,Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,both,outside_coverage,outside_coverage
+141,,2015-02-01,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",,fao_raw_kg.csv,,02/01/2015,,Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,both,outside_coverage,outside_coverage
+142,,2015-01-01,"Egypt, RETAIL, National Average, Rice (packaged), EGP/Kg",,fao_raw_kg.csv,,01/01/2015,,Egypt,RETAIL,National Average,Rice (packaged),EGP,Kg,both,outside_coverage,outside_coverage
+74,,2020-09-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,09/01/2020,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+75,,2020-08-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,08/01/2020,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+76,,2020-07-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,07/01/2020,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+77,,2020-06-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,06/01/2020,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+78,,2020-05-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,05/01/2020,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+79,,2020-04-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,04/01/2020,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+80,,2020-03-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,03/01/2020,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+81,,2020-02-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,02/01/2020,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+82,,2020-01-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,01/01/2020,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+83,,2019-12-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,12/01/2019,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+84,,2019-11-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,11/01/2019,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+85,,2019-10-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,10/01/2019,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+86,,2019-09-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,09/01/2019,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+87,,2019-08-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,08/01/2019,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+88,,2019-07-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,07/01/2019,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+89,,2019-06-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,06/01/2019,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+90,,2019-05-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,05/01/2019,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+91,,2019-04-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,04/01/2019,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+92,,2019-03-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,03/01/2019,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+93,,2019-02-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,02/01/2019,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+94,,2019-01-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,01/01/2019,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+95,,2018-12-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,12/01/2018,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+96,,2018-11-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,11/01/2018,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+97,,2018-10-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,10/01/2018,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+98,,2018-09-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,09/01/2018,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+99,,2018-08-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,08/01/2018,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+100,,2018-07-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,07/01/2018,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+101,,2018-06-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,06/01/2018,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+102,,2018-05-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,05/01/2018,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+103,,2018-04-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,04/01/2018,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+104,,2018-03-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,03/01/2018,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+105,,2018-02-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,02/01/2018,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+106,,2018-01-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,01/01/2018,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+107,,2017-12-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,12/01/2017,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+108,,2017-11-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,11/01/2017,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+109,,2017-10-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,10/01/2017,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+110,,2017-09-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,09/01/2017,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+111,,2017-08-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,08/01/2017,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+112,,2017-07-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,07/01/2017,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+113,,2017-06-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,06/01/2017,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+114,,2017-05-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,05/01/2017,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+115,,2017-04-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,04/01/2017,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+116,,2017-03-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,03/01/2017,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+117,,2017-02-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,02/01/2017,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+118,,2017-01-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,01/01/2017,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+119,,2016-12-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,12/01/2016,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+120,,2016-11-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,11/01/2016,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+121,,2016-10-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,10/01/2016,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+122,,2016-09-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,09/01/2016,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+123,,2016-08-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,08/01/2016,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+124,,2016-07-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,07/01/2016,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+125,,2016-06-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,06/01/2016,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+126,,2016-05-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,05/01/2016,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+127,,2016-04-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,04/01/2016,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+128,,2016-03-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,03/01/2016,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+129,,2016-02-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,02/01/2016,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+130,,2016-01-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,01/01/2016,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+131,,2015-12-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,12/01/2015,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+132,,2015-11-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,11/01/2015,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+133,,2015-10-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,10/01/2015,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+134,,2015-09-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,09/01/2015,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+135,,2015-08-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,08/01/2015,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+136,,2015-07-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,07/01/2015,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+137,,2015-06-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,06/01/2015,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+138,,2015-05-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,05/01/2015,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+139,,2015-04-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,04/01/2015,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+140,,2015-03-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,03/01/2015,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+141,,2015-02-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,02/01/2015,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+142,,2015-01-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,01/01/2015,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,outside_coverage,outside_coverage
+74,,2020-09-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,09/01/2020,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+75,,2020-08-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,08/01/2020,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+76,,2020-07-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,07/01/2020,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+77,,2020-06-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,06/01/2020,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+78,,2020-05-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,05/01/2020,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+79,,2020-04-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,04/01/2020,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+80,,2020-03-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,03/01/2020,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+81,,2020-02-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,02/01/2020,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+82,,2020-01-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,01/01/2020,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+83,,2019-12-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,12/01/2019,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+84,,2019-11-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,11/01/2019,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+85,,2019-10-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,10/01/2019,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+86,,2019-09-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,09/01/2019,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+87,,2019-08-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,08/01/2019,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+88,,2019-07-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,07/01/2019,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+89,,2019-06-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,06/01/2019,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+90,,2019-05-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,05/01/2019,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+91,,2019-04-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,04/01/2019,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+92,,2019-03-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,03/01/2019,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+93,,2019-02-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,02/01/2019,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+94,,2019-01-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,01/01/2019,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+95,,2018-12-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,12/01/2018,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+96,,2018-11-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,11/01/2018,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+97,,2018-10-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,10/01/2018,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+98,,2018-09-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,09/01/2018,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+99,,2018-08-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,08/01/2018,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+100,,2018-07-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,07/01/2018,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+101,,2018-06-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,06/01/2018,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+102,,2018-05-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,05/01/2018,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+103,,2018-04-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,04/01/2018,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+104,,2018-03-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,03/01/2018,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+105,,2018-02-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,02/01/2018,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+106,,2018-01-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,01/01/2018,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+107,,2017-12-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,12/01/2017,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+108,,2017-11-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,11/01/2017,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+109,,2017-10-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,10/01/2017,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+110,,2017-09-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,09/01/2017,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+111,,2017-08-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,08/01/2017,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+112,,2017-07-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,07/01/2017,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+113,,2017-06-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,06/01/2017,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+114,,2017-05-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,05/01/2017,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+115,,2017-04-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,04/01/2017,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+116,,2017-03-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,03/01/2017,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+117,,2017-02-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,02/01/2017,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+118,,2017-01-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,01/01/2017,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,outside_coverage,outside_coverage
+62,,2021-09-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,09/01/2021,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,internal_gap,internal_gap
+63,,2021-08-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,08/01/2021,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,internal_gap,internal_gap
+64,,2021-07-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,07/01/2021,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,internal_gap,internal_gap
+65,,2021-06-01,"Egypt, RETAIL, National Average, Bananas, EGP/Kg",,fao_raw_kg.csv,,06/01/2021,,Egypt,RETAIL,National Average,Bananas,EGP,Kg,both,internal_gap,internal_gap
+126,,2016-05-01,"Egypt, RETAIL, National Average, Beef meat, EGP/Kg",,fao_raw_kg.csv,,05/01/2016,,Egypt,RETAIL,National Average,Beef meat,EGP,Kg,both,internal_gap,internal_gap
+56,,2022-03-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,03/01/2022,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,internal_gap,internal_gap
+58,,2022-01-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,01/01/2022,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,internal_gap,internal_gap
+59,,2021-12-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,12/01/2021,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,internal_gap,internal_gap
+60,,2021-11-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,11/01/2021,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,internal_gap,internal_gap
+61,,2021-10-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,10/01/2021,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,internal_gap,internal_gap
+62,,2021-09-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,09/01/2021,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,internal_gap,internal_gap
+63,,2021-08-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,08/01/2021,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,internal_gap,internal_gap
+64,,2021-07-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,07/01/2021,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,internal_gap,internal_gap
+65,,2021-06-01,"Egypt, RETAIL, National Average, Onions, EGP/Kg",,fao_raw_kg.csv,,06/01/2021,,Egypt,RETAIL,National Average,Onions,EGP,Kg,both,internal_gap,internal_gap
+126,,2016-05-01,"Egypt, RETAIL, National Average, Potatoes, EGP/Kg",,fao_raw_kg.csv,,05/01/2016,,Egypt,RETAIL,National Average,Potatoes,EGP,Kg,both,internal_gap,internal_gap
+140,,2015-03-01,"Egypt, RETAIL, National Average, Potatoes, EGP/Kg",,fao_raw_kg.csv,,03/01/2015,,Egypt,RETAIL,National Average,Potatoes,EGP,Kg,both,internal_gap,internal_gap
+140,,2015-03-01,"Egypt, RETAIL, National Average, Rice (unpackaged), EGP/Kg",,fao_raw_kg.csv,,03/01/2015,,Egypt,RETAIL,National Average,Rice (unpackaged),EGP,Kg,both,internal_gap,internal_gap
+140,,2015-03-01,"Egypt, RETAIL, National Average, Sugar, EGP/Kg",,fao_raw_kg.csv,,03/01/2015,,Egypt,RETAIL,National Average,Sugar,EGP,Kg,both,internal_gap,internal_gap
+126,,2016-05-01,"Egypt, RETAIL, National Average, Tomatoes, EGP/Kg",,fao_raw_kg.csv,,05/01/2016,,Egypt,RETAIL,National Average,Tomatoes,EGP,Kg,both,internal_gap,internal_gap
+140,,2015-03-01,"Egypt, RETAIL, National Average, Tomatoes, EGP/Kg",,fao_raw_kg.csv,,03/01/2015,,Egypt,RETAIL,National Average,Tomatoes,EGP,Kg,both,internal_gap,internal_gap
+62,,2021-09-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,09/01/2021,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,internal_gap,internal_gap
+63,,2021-08-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,08/01/2021,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,internal_gap,internal_gap
+64,,2021-07-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,07/01/2021,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,internal_gap,internal_gap
+65,,2021-06-01,"Egypt, RETAIL, National Average, Wheat, EGP/Kg",,fao_raw_kg.csv,,06/01/2021,,Egypt,RETAIL,National Average,Wheat,EGP,Kg,both,internal_gap,internal_gap
+140,,2015-03-01,"Egypt, RETAIL, National Average, Wheat (flour), EGP/Kg",,fao_raw_kg.csv,,03/01/2015,,Egypt,RETAIL,National Average,Wheat (flour),EGP,Kg,both,internal_gap,internal_gap
+64,,2021-07-01,"Egypt, RETAIL, National Average, Chicken, EGP/1 unit",,fao_raw_unit.csv,,07/01/2021,,Egypt,RETAIL,National Average,Chicken,EGP,1 unit,both,internal_gap,internal_gap
+62,,2021-09-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,09/01/2021,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,internal_gap,internal_gap
+63,,2021-08-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,08/01/2021,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,internal_gap,internal_gap
+64,,2021-07-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,07/01/2021,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,internal_gap,internal_gap
+65,,2021-06-01,"Egypt, RETAIL, National Average, Eggs, EGP/1 unit",,fao_raw_unit.csv,,06/01/2021,,Egypt,RETAIL,National Average,Eggs,EGP,1 unit,both,internal_gap,internal_gap
