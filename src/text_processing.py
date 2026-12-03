@@ -106,7 +106,7 @@ def main():
             existing_decisions = dict(
                 zip(
                     old_review["market_name"],
-                    old_review["manual_decision"].fillna("")
+                    old_review["manual_decision"].astype("string").fillna("")
                 )
             )
 

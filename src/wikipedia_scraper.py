@@ -57,17 +57,25 @@ def download_wikipedia_page():
     # Reuse cached HTML if available
     if CACHE_FILE.exists() and CACHE_FILE.stat().st_size > 0:
 
-        cached_html = CACHE_FILE.read_text(
-            encoding="utf-8"
-        )
+        try:
 
-        if find_governorates_table(cached_html):
+            cached_html = CACHE_FILE.read_text(
+                encoding="utf-8"
+            )
+
+            # Validate cached HTML
+            find_governorates_table(cached_html)
 
             print("Using cached Wikipedia page.")
 
             return cached_html
 
-        print("Cached page is invalid. Downloading a new copy.")
+        except (ValueError, UnicodeDecodeError):
+
+            print(
+                "Cached page is invalid. "
+                "Downloading a new copy."
+            )
 
     else:
 
@@ -136,16 +144,9 @@ def find_governorates_table(html):
         )
 
     # Check that the selected table has expected headers
-    header_text = " ".join(
-        cell.get_text(" ", strip=True).lower()
-        for row in table.find_all("tr")[:3]
-        for cell in row.find_all(
-            ["th", "td"],
-            recursive=False
-        )
-    )
+    header_indexes = get_header_indexes(table)
 
-    if "name" not in header_text or "population" not in header_text:
+    if header_indexes is None:
 
         raise ValueError(
             "The selected table does not contain "
@@ -155,40 +156,154 @@ def find_governorates_table(html):
     return table
 
 
-# 7. Extract Governorates and Population
+# 7. Identify Name and Population Columns
 
-def extract_governorates(table):
-
-    records = []
+def get_header_indexes(table):
 
     rows = table.find_all("tr")
 
-    for row in rows:
+    grid = []
+
+    # Expand headers to account for rowspan and colspan
+    for row_index, row in enumerate(rows[:3]):
+
+        while len(grid) <= row_index:
+            grid.append([])
+
+        col_index = 0
 
         cells = row.find_all(
             ["th", "td"],
             recursive=False
         )
 
-        # Skip headers and incomplete rows
-        if len(cells) < 4:
+        for cell in cells:
+
+            # Find the next available column
+            while (
+                col_index < len(grid[row_index])
+                and grid[row_index][col_index] is not None
+            ):
+                col_index += 1
+
+            colspan = int(cell.get("colspan", 1))
+            rowspan = int(cell.get("rowspan", 1))
+
+            header_text = cell.get_text(
+                " ",
+                strip=True
+            ).lower()
+
+            # Fill cells occupied by rowspan and colspan
+            for r in range(
+                row_index,
+                row_index + rowspan
+            ):
+
+                while len(grid) <= r:
+                    grid.append([])
+
+                while len(grid[r]) < col_index + colspan:
+                    grid[r].append(None)
+
+                for c in range(
+                    col_index,
+                    col_index + colspan
+                ):
+
+                    grid[r][c] = header_text
+
+            col_index += colspan
+
+    # Identify logical column indexes
+    name_index = None
+    population_index = None
+
+    for row in grid:
+
+        for index, header in enumerate(row):
+
+            if header is None:
+                continue
+
+            if header.strip() == "name":
+                name_index = index
+
+            if "population" in header:
+                population_index = index
+
+    # Find the first actual data row
+    data_start_row = next(
+        (
+            i
+            for i, row in enumerate(rows)
+            if row.find("td", recursive=False) is not None
+        ),
+        None
+    )
+
+    if (
+        name_index is None
+        or population_index is None
+        or data_start_row is None
+    ):
+
+        return None
+
+    return {
+        "name": name_index,
+        "population": population_index,
+        "data_start_row": data_start_row
+    }
+
+
+# 8. Extract Governorates and Population
+
+def extract_governorates(table):
+
+    records = []
+
+    header_indexes = get_header_indexes(table)
+
+    if header_indexes is None:
+
+        raise ValueError(
+            "Could not identify Name and Population columns."
+        )
+
+    name_index = header_indexes["name"]
+    population_index = header_indexes["population"]
+    data_start_row = header_indexes["data_start_row"]
+
+    rows = table.find_all("tr")
+
+    for row in rows[data_start_row:]:
+
+        cells = row.find_all(
+            ["th", "td"],
+            recursive=False
+        )
+
+        # Skip incomplete rows
+        if (
+            len(cells) <= name_index
+            or len(cells) <= population_index
+        ):
+
             continue
 
-        name = cells[0].get_text(
-            " ",
-            strip=True
+        name = clean_footnotes(
+            cells[name_index].get_text(
+                " ",
+                strip=True
+            )
         )
-
-        population_text = cells[3].get_text(
-            " ",
-            strip=True
-        )
-
-        # Remove footnote markers
-        name = clean_footnotes(name)
 
         population_text = clean_footnotes(
-            population_text
+            cells[population_index].get_text(
+                " ",
+                strip=True
+            )
         )
 
         # Convert population text to numeric format
@@ -202,6 +317,7 @@ def extract_governorates(table):
         if not name:
             continue
 
+        # Skip invalid population values
         if not population_clean.isdigit():
             continue
 
@@ -214,37 +330,72 @@ def extract_governorates(table):
             "population": int(population_clean)
         })
 
-    return pd.DataFrame(records)
+    return pd.DataFrame(
+        records,
+        columns=["governorate", "population"]
+    )
 
 
-# 8. Validate Extracted Data
+# 9. Validate Extracted Data
 
 def validate_governorates(df):
 
     if df.empty:
-        raise ValueError("No governorates were extracted.")
+
+        raise ValueError(
+            "No governorates were extracted."
+        )
 
     # Check expected columns
-    if list(df.columns) != ["governorate", "population"]:
-        raise ValueError("Unexpected dataset columns.")
+    if list(df.columns) != [
+        "governorate",
+        "population"
+    ]:
 
+        raise ValueError(
+            "Unexpected dataset columns."
+        )
+
+    # Check missing values
     if df.isnull().any().any():
-        raise ValueError("Missing values detected.")
+
+        raise ValueError(
+            "Missing values detected."
+        )
 
     # Check empty governorate names
     if df["governorate"].str.strip().eq("").any():
-        raise ValueError("Empty governorate names detected.")
 
+        raise ValueError(
+            "Empty governorate names detected."
+        )
+
+    # Check duplicate governorate names
     if df["governorate"].duplicated().any():
-        raise ValueError("Duplicate governorate names detected.")
 
+        raise ValueError(
+            "Duplicate governorate names detected."
+        )
+
+    # Check positive population values
     if (df["population"] <= 0).any():
-        raise ValueError("Invalid population values detected.")
 
-    if not pd.api.types.is_integer_dtype(df["population"]):
-        raise ValueError("Population values must be integers.")
+        raise ValueError(
+            "Invalid population values detected."
+        )
 
+    # Check integer population values
+    if not pd.api.types.is_integer_dtype(
+        df["population"]
+    ):
+
+        raise ValueError(
+            "Population values must be integers."
+        )
+
+    # Check expected number of governorates
     if len(df) != EXPECTED_GOVERNORATES:
+
         raise ValueError(
             f"Expected {EXPECTED_GOVERNORATES} governorates, "
             f"but found {len(df)}."
@@ -253,7 +404,7 @@ def validate_governorates(df):
     print("Data validation passed successfully.")
 
 
-# 9. Main Execution
+# 10. Main Execution
 
 def main():
 
@@ -273,15 +424,24 @@ def main():
     )
 
     print("\nExtracted governorates:")
-    print(governorates_df.to_string(index=False))
 
-    print("\nTotal governorates:", len(governorates_df))
+    print(
+        governorates_df.to_string(index=False)
+    )
 
-    print("\nGovernorates dataset saved successfully!")
+    print(
+        "\nTotal governorates:",
+        len(governorates_df)
+    )
+
+    print(
+        "\nGovernorates dataset saved successfully!"
+    )
+
     print("Saved to:", OUTPUT_FILE)
 
 
-# 10. Run Program
+# 11. Run Program
 
 if __name__ == "__main__":
     main()
