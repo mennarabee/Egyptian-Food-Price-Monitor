@@ -1,3 +1,4 @@
 pandas
 pytest
+beautifulsoup4
 requests
