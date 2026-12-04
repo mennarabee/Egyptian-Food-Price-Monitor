@@ -11,7 +11,7 @@ Responsibilities:
 """
 
 from pathlib import Path
-
+import numpy as np
 import pandas as pd
 
 
@@ -70,7 +70,17 @@ def prepare_dates(df):
 
     if df["standard_price"].isna().any():
         raise ValueError("Some standardized prices are missing or invalid.")
+    # Validate that all standardized prices are finite and positive.
+    invalid_prices = (
+        ~np.isfinite(df["standard_price"])
+        | (df["standard_price"] <= 0)
+    )
 
+    if invalid_prices.any():
+        raise ValueError(
+            f"Found {invalid_prices.sum()} invalid standardized prices. "
+            "Prices must be finite and greater than zero."
+        )
     return df
 
 

@@ -61,6 +61,12 @@ def monthly_series(data, column):
     Missing months become NaN, so plotted lines show a real break
     instead of a straight line drawn across the gap.
     """
+
+    if data["month"].duplicated().any():
+        raise ValueError(
+            "Duplicate monthly records found. "
+            "Expected one record per month."
+        )
     series = data.set_index("month")[column].sort_index().asfreq("MS")
 
     # Start the line at the first real value.
@@ -78,6 +84,10 @@ def period_note(df):
 
 def create_monthly_price_trends(df):
     """Figure 1: Monthly price trends for each commodity."""
+
+    if df.empty:
+        print("No data available for monthly price trends. Skipping chart.")
+        return
 
     commodities = sorted(df["commodity"].unique())
 
@@ -126,6 +136,10 @@ def create_monthly_price_trends(df):
 
 def create_yoy_trends(df):
     """Figure 2: Monthly year-over-year percentage changes."""
+
+    if df.empty or df["yoy_change_pct"].notna().sum() == 0:
+        print("No valid YoY data available. Skipping chart.")
+        return
 
     # Keep missing YoY months so gaps show as breaks, not straight lines.
     yoy_data = df
@@ -193,6 +207,10 @@ def create_annual_price_trends(df):
     # Skip commodity-years with too few months to be representative.
     annual = annual[annual["months_observed"] >= MIN_MONTHS_PER_YEAR]
 
+    if annual.empty:
+        print("No annual data meets the minimum observation requirement. Skipping chart.")
+        return
+
     units = sorted(annual["standard_unit"].dropna().unique())
 
     fig, axes = plt.subplots(
@@ -243,6 +261,10 @@ def create_annual_price_trends(df):
 
 def create_yoy_heatmap(df):
     """Figure 4: Heatmap of average YoY changes by year."""
+
+    if df.empty or df["yoy_change_pct"].notna().sum() == 0:
+        print("No valid YoY data available for heatmap. Skipping chart.")
+        return
 
     data = df.dropna(subset=["yoy_change_pct"]).copy()
 
@@ -309,6 +331,10 @@ def trend_adjusted_index(df):
     Dividing by the moving average removes the long-term price trend,
     so what remains is the repeating month-to-month pattern.
     """
+    if df.empty:
+        return pd.DataFrame(
+            columns=["commodity", "calendar_month", "price_index"]
+        )
 
     parts = []
 
@@ -331,6 +357,10 @@ def trend_adjusted_index(df):
                 "price_index": (series / trend * 100).to_numpy(),
             })
         )
+    if not parts:
+        return pd.DataFrame(
+        columns=["commodity", "calendar_month", "price_index"]
+    )
 
     return pd.concat(parts, ignore_index=True)
 
@@ -338,7 +368,15 @@ def trend_adjusted_index(df):
 def create_seasonal_patterns(df):
     """Figure 5: Monthly seasonal price patterns (trend removed)."""
 
+    if df.empty:
+        print("No data available for seasonal patterns. Skipping chart.")
+        return
+
     data = trend_adjusted_index(df)
+
+    if data.empty or data["price_index"].notna().sum() == 0:
+        print("No valid seasonal data available. Skipping chart.")
+        return
 
     seasonal = (
         data.groupby(
@@ -387,6 +425,10 @@ def create_seasonal_patterns(df):
 
 def create_latest_prices(df):
     """Figure 6: Latest available price for each commodity."""
+
+    if df.empty:
+        print("No data available for latest prices. Skipping chart.")
+        return
 
     latest = (
         df.sort_values("month")
