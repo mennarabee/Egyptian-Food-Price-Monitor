@@ -34,36 +34,102 @@ The project is developed by a team of six members:
 ```text
 Egyptian-Food-Price-Monitor/
 ├── data/
-│   ├── raw/                      # Original collected datasets and source cache
-│   ├── interim/                  # Intermediate datasets from extraction and processing
-│   ├── rejected/                 # Records rejected during data cleaning
-│   └── final/                    # Final processed and integrated datasets
+│   ├── raw/
+│   │   ├── fao_raw_kg.csv
+│   │   ├── fao_raw_liter.csv
+│   │   ├── fao_raw_unit.csv
+│   │   ├── fao_series_catalog.csv
+│   │   ├── MANIFEST.csv
+│   │   ├── wikipedia_governorates.html
+│   │   ├── world_bank_exchange_rate.json
+│   │   └── world_bank_inflation.json
+│   ├── interim/
+│   │   ├── cleaned_prices.csv
+│   │   ├── exchange_rate.csv
+│   │   ├── governorates.csv
+│   │   ├── inflation.csv
+│   │   ├── market_governorate_match_review.csv
+│   │   ├── monthly_prices.csv
+│   │   ├── retail_prices.csv
+│   │   ├── series_breakdown.csv
+│   │   └── wholesale_prices.csv
+│   ├── rejected/
+│   │   └── rejected_rows.csv
+│   └── final/
+│       ├── final_dataset.csv
+│       └── data_dictionary.csv
 ├── src/
-│   ├── fao_extraction.py         # FAO data extraction
-│   ├── fao_profiling.py           # FAO data profiling
-│   ├── world_bank_api.py          # World Bank API extraction
-│   ├── wikipedia_scraper.py       # Wikipedia governorates scraping
-│   ├── text_processing.py         # FAO series parsing and market-name matching review
-│   ├── cleaning.py                # Main data-cleaning pipeline
-│   └── cleaning_modules/
-│       ├── config.py              # Cleaning paths, keys, and standardization mappings
-│       ├── data_loading.py        # Loading raw files and converting wide data to long format
-│       ├── auditing.py            # Rejection handling and cleaning changelog
-│       ├── dates.py               # Date standardization
-│       ├── missing_values.py      # Missing-value classification and handling
-│       ├── units.py               # Measurement-unit and price standardization
-│       ├── price_types.py         # Retail and wholesale price-type standardization
-│       ├── duplicates.py          # Exact and conflicting duplicate handling
-│       ├── outliers.py            # IQR-based outlier detection
-│       ├── exporting.py           # Exporting cleaned data and reports
-│       └── validation.py          # Final cleaning validation checks
+│   ├── cleaning.py
+│   ├── fao_extraction.py
+│   ├── fao_profiling.py
+│   ├── integration.py
+│   ├── pipeline.py
+│   ├── text_processing.py
+│   ├── transformation.py
+│   ├── validation.py
+│   ├── visualization.py
+│   ├── wikipedia_scraper.py
+│   ├── world_bank_api.py
+│   ├── __init__.py
+│   ├── cleaning_modules/
+│   │   ├── auditing.py
+│   │   ├── config.py
+│   │   ├── data_loading.py
+│   │   ├── dates.py
+│   │   ├── duplicates.py
+│   │   ├── exporting.py
+│   │   ├── missing_values.py
+│   │   ├── outliers.py
+│   │   ├── price_types.py
+│   │   ├── units.py
+│   │   └── validation.py
+│   ├── cleaning/
+│   ├── extraction/
+│   ├── integration/
+│   ├── scraping/
+│   ├── transformation/
+│   └── validation/
 ├── tests/
-│   ├── test_wikipedia_scraper.py  # Wikipedia scraper tests
-│   ├── test_text_processing.py    # Text-processing tests
-│   └── test_cleaning_modules.py   # Data-cleaning module tests
-├── reports/                       # Data quality, source evaluation, and processing reports
-├── docs/                           # Supporting project documentation
-├── requirements.txt                # Python dependencies
+│   ├── test_cleaning_modules.py
+│   ├── test_fao_extraction.py
+│   ├── test_text_processing.py
+│   ├── test_transformation.py
+│   ├── test_visualization.py
+│   ├── test_wikipedia_scraper.py
+│   └── test_world_bank_api.py
+├── docs/
+│   └── scrapping_README.md
+├── notebooks/
+├── reports/
+│   ├── cleaning_changelog.csv
+│   ├── cleaning_policies.md
+│   ├── column_dtypes.csv
+│   ├── data_quality_report.md
+│   ├── duplicate_conflict_review.csv
+│   ├── file_profile.csv
+│   ├── integration_report.md
+│   ├── outlier_review.csv
+│   ├── series_profile.csv
+│   ├── source_evaluation.md
+│   ├── validation_report.md
+│   ├── visualization_notes.md
+│   └── figures/
+│       ├── 01_monthly_price_trends.png
+│       ├── 02_yoy_price_trends.png
+│       ├── 03_annual_price_trends.png
+│       ├── 04_yoy_heatmap.png
+│       ├── 05_seasonal_price_patterns.png
+│       └── 06_latest_commodity_prices.png
+├── logs/
+│   ├── api_extraction.log
+│   └── pipeline.log
+├── config.yaml
+├── schedule.md
+├── API_Extraction_Report.md
+├── unit_conversion_table.csv
+├── requirements.txt
+├── .gitignore
+├── .gitattributes
 └── README.md
 ```
 
@@ -71,14 +137,14 @@ The structure highlights the main modules and folders used by the data collectio
 
 ## Technologies
 
-- **Python** -- Main programming language.
-- **Pandas** -- Data manipulation, transformation, and cleaning.
-- **Requests** -- HTTP requests to external APIs and web pages.
-- **BeautifulSoup** -- HTML parsing for web scraping.
-- **Pytest** -- Automated testing.
-- **Matplotlib & Seaborn** -- Data visualization.
-- **Jupyter Notebook** -- Exploratory data analysis.
-- **Git & GitHub** -- Version control and team collaboration.
+- **Python** -- Main programming language used across the project.
+- **Pandas** -- Data manipulation, integration, transformation, and cleaning.
+- **Requests** -- Sending HTTP requests to external APIs and web pages.
+- **BeautifulSoup4** -- HTML parsing and web scraping.
+- **PyYAML** -- Loading and managing pipeline configuration from YAML files.
+- **Pytest** -- Automated testing and validation of project components.
+- **Matplotlib** -- Generating data visualizations and analytical charts.
+- **Git & GitHub** -- Version control, code management, and team collaboration.
 
 ## Data Sources and Pipeline
 
@@ -251,7 +317,87 @@ This stage transforms the cleaned datasets and creates visualizations to explore
 
 ### Member 6 -- Integration, Validation & Publishing
 
+
 This stage integrates the processed datasets, validates the final outputs, and prepares the project's final deliverables.
+
+#### Integration Process
+
+The integration module combines the following datasets:
+
+- `monthly_prices.csv` -- Monthly food-price observations.
+- `cleaned_prices.csv` -- Cleaned observations and source traceability.
+- `governorates.csv` -- Egyptian governorate information.
+- `market_governorate_match_review.csv` -- Market-to-governorate matching results.
+- `inflation.csv` -- Annual World Bank inflation indicators.
+- `exchange_rate.csv` -- Annual World Bank exchange-rate indicators.
+
+The integration process performs the following operations:
+
+1. Validates input schemas and integration keys.
+2. Integrates monthly prices with cleaned observations.
+3. Preserves national-level markets without assigning them to individual governorates.
+4. Attaches annual World Bank inflation and exchange-rate indicators using the observation year.
+5. Tracks matched, unmatched, and unresolved records.
+6. Generates an integration report containing merge statistics.
+
+**Geographic limitation:** The current FAO dataset contains National Average observations only. Therefore, all current records remain national-level records without governorate assignments.
+
+**Economic indicators:** World Bank indicators are annual values repeated across the corresponding monthly food-price records. The available World Bank data ends in 2025, so 2026 observations have missing annual indicator values.
+
+#### Data Validation
+
+The validation module performs 11 checks covering:
+
+- Positive food prices.
+- Missing food prices.
+- Missing price types.
+- Allowed price types.
+- Valid observation dates.
+- Configured date range.
+- Missing market information.
+- Valid geographic levels.
+- National records without governorate assignments.
+- Valid inflation values.
+- Positive exchange rates.
+
+Validation results are classified as PASS or FAIL and saved in `reports/validation_report.md`, including the failing-row count for each check.
+
+#### Offline Integration Pipeline
+
+The complete integration and publishing pipeline can be executed from the project root:
+
+```bash
+python -m src.pipeline
+```
+
+The pipeline:
+
+1. Loads locally stored intermediate datasets.
+2. Integrates the datasets.
+3. Runs all validation checks.
+4. Generates integration and validation reports.
+5. Exports the final integrated dataset.
+6. Generates the data dictionary.
+7. Records execution events in the pipeline log.
+
+The pipeline runs offline and does not require external API requests.
+
+#### Configuration and Logging
+
+- `config.yaml` -- Central configuration for input files, output directories, validation rules, pipeline behavior, and logging.
+- `logs/pipeline.log` -- Records pipeline execution messages, warnings, and errors.
+- `schedule.md` -- Documents the recommended execution schedule and retry plan.
+
+#### Main Outputs
+
+| Output | Location | Description |
+|---|---|---|
+| `final_dataset.csv` | `data/final/` | Integrated and validated food-price dataset |
+| `data_dictionary.csv` | `data/final/` | Column descriptions, data types, sources, and missing-value information |
+| `integration_report.md` | `reports/` | Merge statistics and integration results |
+| `validation_report.md` | `reports/` | Validation checks and their results |
+| `pipeline.log` | `logs/` | Pipeline execution log |
+
 
 ## Getting Started
 
@@ -320,6 +466,13 @@ python -m src.text_processing
 ```bash
 python -m src.cleaning
 ```
+**Integrated Offline Pipeline (Member 6):**
+
+Run the complete integration and validation pipeline using the previously saved interim datasets. This command does not require external API calls or web scraping.
+
+```bash
+python -m src.pipeline
+```
 
 The Wikipedia scraper may use the cached HTML file in `data/raw/`. If the cache is missing or invalid, it attempts to download a fresh page, so a network connection is required in that case.
 
@@ -358,14 +511,14 @@ Run the tests assigned to the transformation and visualization modules:
 ```bash
 python -m pytest -v tests/test_transformation.py tests/test_visualization.py
 ```
-
 **Member 6 -- Integration, Validation & Publishing**
 
-Run the tests assigned to the integration and publishing modules:
+The integration and validation pipeline can be executed using the saved interim datasets:
 
 ```bash
-python -m pytest -v tests/test_integration.py tests/test_publishing.py
+python -m src.pipeline
 ```
+the pipeline performs data integration, runs 12 validation checks, and generates the final dataset, data dictionary, and reports.
 
 **Run All Project Tests**
 

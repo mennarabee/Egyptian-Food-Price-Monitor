@@ -1,0 +1,38 @@
+﻿column_name,data_type,description,source,missing_values_expected,missing_count
+month,date,Monthly observation date.,monthly_prices,No,0
+commodity,string,Food commodity name.,monthly_prices,No,0
+market,string,Market or geographic market name.,monthly_prices,No,0
+price_type,string,Type of food price (RETAIL or WHOLESALE).,monthly_prices,No,0
+standard_unit,string,Standardized measurement unit.,monthly_prices,No,0
+country,string,Country name.,monthly_prices,No,0
+currency,string,Currency used for the food price.,monthly_prices,No,0
+monthly_median_price,float,Median standardized food price for the month.,monthly_prices,No,0
+observation_count,integer,Number of observations used in monthly aggregation.,monthly_prices,No,0
+previous_year_price,float,Price for the corresponding period in the previous year.,monthly_prices,Yes,159
+yoy_change_pct,float,Year-over-year percentage price change.,monthly_prices,Yes,159
+raw_row_id,integer,Original source row identifier.,cleaned_prices,No,0
+iso3_country_code,string,Three-letter country code.,cleaned_prices,No,0
+source_column,string,Original source column containing the price series.,cleaned_prices,No,0
+price,float,Price value retained in the cleaned dataset.,cleaned_prices,No,0
+source_file,string,Name of the original source file.,cleaned_prices,No,0
+raw_price,float,Original price value before standardization.,cleaned_prices,No,0
+raw_date,string,Original date value from the source.,cleaned_prices,No,0
+raw_country_code,string,Original country code from the source.,cleaned_prices,Yes,1452
+country_cleaned,string,Cleaned country name.,cleaned_prices,No,0
+currency_cleaned,string,Cleaned currency value.,cleaned_prices,No,0
+unit,string,Original or cleaned measurement unit.,cleaned_prices,No,0
+raw_unit,string,Original measurement unit before standardization.,cleaned_prices,No,0
+conversion_factor,float,Factor used to convert the original unit to the standard unit.,cleaned_prices,No,0
+standard_price,float,Price after unit standardization.,cleaned_prices,No,0
+raw_price_type,string,Original price type from the source.,cleaned_prices,No,0
+duplicate_conflict,boolean,Indicates whether a duplicate-price conflict was detected.,cleaned_prices,No,0
+is_outlier,boolean,Indicates whether the price was classified as an outlier.,cleaned_prices,No,0
+outlier_checked,boolean,Indicates whether the observation was checked for outliers.,cleaned_prices,No,0
+outlier_lower_bound,float,Lower statistical boundary used for outlier detection.,cleaned_prices,Yes,0
+outlier_upper_bound,float,Upper statistical boundary used for outlier detection.,cleaned_prices,Yes,0
+governorate,string,Matched governorate name; null for national-level records.,market_review,Yes,1452
+status,string,Result of the market-to-governorate matching process.,market_review,No,0
+geographic_level,string,Geographic classification: national or governorate.,market_review,No,0
+year,integer,Year extracted from the monthly observation date.,Derived from month,No,0
+inflation_rate,float,Annual inflation rate from the World Bank.,World Bank inflation,Yes,130
+exchange_rate,float,Annual official exchange rate (EGP per USD).,World Bank exchange rate,Yes,130
