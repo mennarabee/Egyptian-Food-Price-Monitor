@@ -1,125 +1,65 @@
 # Egyptian Food Price Monitor
 ## Visualization Notes
 
+All figures are generated automatically by `src/visualization.py` from `data/interim/monthly_prices.csv` and saved in `reports/figures/`. Prices are retail prices in EGP (national average), shown per kg, per liter or per unit as indicated on each chart.
+
 ### 1. Monthly Food Price Trends
 
-**Figure:** `01_monthly_price_trends.png`
+![Monthly food price trends](figures/01_monthly_price_trends.png)
 
-This visualization illustrates monthly changes in food prices across the 13 commodities included in the dataset.
-
-**Key observations:**
-- Most commodities experienced noticeable price increases during 2023 and 2024.
-- Beef meat showed a substantial increase, particularly from 2023 onward.
-- Chicken prices increased significantly around 2023–2024.
-- Onion prices experienced a sharp peak in 2024, followed by a considerable decline.
-- Tomatoes and potatoes displayed relatively high price fluctuations throughout the observation period.
-
-**Interpretation:**
-
-The visualization highlights significant changes in food prices over time. However, price levels should be compared only between commodities with equivalent measurement units.
+**Finding:** Prices were flat or rising slowly until about 2022, then rose sharply from 2023 for most commodities. Beef meat went from about 170 EGP/kg (2022 median) to about 453 EGP/kg in October 2026, and onions spiked to about 36 EGP/kg in January 2024 before falling back to 15-20 EGP/kg. Tomatoes and potatoes are the most volatile from month to month.
 
 ### 2. Monthly Year-over-Year Price Changes
 
-**Figure:** `02_yoy_price_trends.png`
+![Monthly year-over-year price changes](figures/02_yoy_price_trends.png)
 
-This visualization presents monthly Year-over-Year (YoY) percentage changes for each commodity.
-
-**Key observations:**
-- Onions experienced exceptionally high positive YoY changes during 2023.
-- Chicken and beef meat also showed substantial increases around 2023–2024.
-- Egg prices experienced a period of strong increases followed by negative YoY changes in later observations.
-- Tomatoes displayed considerable fluctuations, including several sharp increases.
-- Some commodities experienced negative YoY changes, indicating lower prices compared with the corresponding month in the previous year.
-
-**Interpretation:**
-
-The YoY analysis helps identify periods of significant price increases and decreases. It provides a clearer understanding of annual price movements than examining absolute prices alone.
+**Finding:** Year-over-year increases peaked in 2023 for most commodities (eggs +99% in February, chicken +114% in March, beef +94% in June), and onions reached +429% in September 2023 from a base of only about 4.5 EGP/kg. Eggs have been below the previous year's price every month since mid-2025 (-20% in October 2026), while tomatoes show repeated sharp spikes, including +353% in March 2026.
 
 ### 3. Annual Food Price Trends
 
-**Figure:** `03_annual_price_trends.png`
+![Annual food price trends](figures/03_annual_price_trends.png)
 
-This visualization compares annual median food prices, with separate charts for kilograms, liters, and individual units.
+**Finding:** Annual median prices were mostly flat through 2021 and then stepped up: beef rose from about 169 EGP/kg in 2022 to 399 in 2024 and 448 in 2026, milk from 13.7 to 35.7 EGP/liter, and chicken from 55.9 to 110.8 EGP/unit between 2022 and 2023. Sugar rose from 13.9 to 42.8 EGP/kg between 2022 and 2024.
 
-**Key observations:**
-- Beef meat recorded the highest annual median price among kilogram-based commodities.
-- Beef meat experienced a substantial increase between 2022 and 2024.
-- Milk prices increased considerably from 2023 onward.
-- Chicken prices showed a sharp increase around 2023–2024.
-- Several other commodities also experienced increases during this period.
-
-**Interpretation:**
-
-Annual aggregation provides a broader view of long-term price movements and reduces the effect of individual monthly fluctuations.
+*Note: the kg panel uses a log scale so beef does not flatten the other commodities. 2026 covers January to October only, and commodity-years with fewer than 6 observed months are left out.*
 
 ### 4. Year-over-Year Price Change Heatmap
 
-**Figure:** `04_yoy_heatmap.png`
+![Year-over-year price change heatmap](figures/04_yoy_heatmap.png)
 
-This heatmap displays average YoY percentage changes for each commodity across different years.
+**Finding:** 2023 is the peak year: every commodity's average YoY change was positive, from +25% (bananas) to +311% (onions), with a median of about +76%. Since 2025 most commodities have averaged within roughly +/-20%, with exceptions in bananas (+74% in 2025), potatoes (-33% in 2025, +48% in 2026) and tomatoes (+140% in 2026, January to October).
 
-**Key observations:**
-- 2023 stands out as a period of substantial price increases across several commodities.
-- Onions recorded an exceptionally high average YoY increase in 2023.
-- Beef meat, chicken, and milk also experienced considerable increases during this period.
-- Some commodities displayed negative average YoY changes in certain years.
-- Price movements varied considerably between commodities.
-
-**Interpretation:**
-
-The heatmap makes it easier to identify periods of unusual price movements and compare annual price changes across different food commodities.
+*Note: the colour scale is capped at 150%, so Onions 2023 (+311%) saturates the scale; that rise starts from a very low base of about 4-5 EGP/kg. White cells mean no YoY value is available.*
 
 ### 5. Seasonal Food Price Patterns
 
-**Figure:** `05_seasonal_price_patterns.png`
+![Seasonal food price patterns](figures/05_seasonal_price_patterns.png)
 
-This visualization examines average monthly price patterns using a normalized price index.
+**Finding:** After removing the long-term trend, most commodities stay within about +/-7% of their 12-month moving average all year, so they show little seasonality. The clearest seasonal swings are in tomatoes (about +40% in October, about -20% in January), potatoes (about +23% in November, about -17% in June), bananas (about +15% in September, about -12% in February) and onions (about 13-15% above average in January to April and 13-15% below in June to September).
 
-Each commodity is normalized against its own average price, with 100 representing its average level.
-
-**Key observations:**
-- Different commodities exhibit different monthly price patterns.
-- Some commodities show noticeable peaks during particular calendar months.
-- Tomatoes, potatoes, and bananas display relatively noticeable fluctuations.
-- Other commodities show comparatively stable monthly patterns.
-
-**Interpretation:**
-
-The seasonal index provides a descriptive comparison of monthly price patterns while accounting for differences in the average price levels of commodities.
-
-These patterns should be treated as exploratory observations rather than definitive evidence of recurring seasonal effects.
+*Note: the index is each month's price divided by its centred 12-month moving average, times 100. These patterns are exploratory: each calendar month is averaged over only about 5-12 years, and a few extreme years can influence the result.*
 
 ### 6. Latest Available Food Prices
 
-**Figure:** `06_latest_commodity_prices.png`
+![Latest available food prices](figures/06_latest_commodity_prices.png)
 
-This visualization compares the latest available median price for each commodity, with separate charts for kilograms, liters, and individual units.
-
-**Key observations:**
-- Beef meat has the highest latest recorded price among kilogram-based commodities.
-- Bananas, sugar, and packaged rice also have relatively high recorded prices within the kilogram group.
-- Milk has a latest recorded price of approximately 36 EGP per liter.
-- Chicken has a substantially higher recorded price than eggs within the individual-unit group.
-
-**Interpretation:**
-
-This visualization provides a snapshot of the latest available food prices. Comparisons should be made within the same measurement unit, and observation dates may differ between commodities.
+**Finding:** In October 2026 (the latest month for all commodities), beef meat is by far the most expensive kg item at about 453 EGP/kg, followed by bananas (40.7), sugar (40.0) and packaged rice (39.1), while onions are the cheapest at about 20 EGP/kg; milk is 36.4 EGP/liter. Chicken (139.5) and eggs (4.4) share the "unit" panel but are not directly comparable, because a unit appears to mean a whole bird for chicken and a single egg for eggs.
 
 ---
 
 ## General Notes and Limitations
 
-- The dataset covers January 2015 through October 2026.
-- The latest available year, 2026, contains incomplete annual observations.
+- The dataset covers January 2015 through October 2026. Coverage starts at different dates: January 2015 (potatoes, unpackaged rice, sugar, tomatoes, wheat flour), October 2015 (beef meat), January 2017 (chicken, milk, packaged rice), October 2020 (bananas, eggs, wheat) and May 2021 (onions).
+- Some months are missing. Bananas, eggs and wheat have no data for June to September 2021, onions are missing 9 months between June 2021 and March 2022, and several other commodities miss one or two months. Charts show these gaps as breaks in the line instead of connecting across them.
+- Year-over-year change compares each month with the same month of the previous year, matched by date. It is empty when the previous year's month is missing (159 of 1,452 rows).
+- Each commodity has one observation per month, so the monthly median equals the reported national-average value.
 - The dataset contains retail prices only; wholesale records were not available in the cleaned dataset.
 - All available observations represent the National Average market.
-- Commodities use different standardized measurement units, including kilograms, liters, and individual units.
-- Missing YoY values occur when corresponding observations from the previous year are unavailable.
-- Some commodities have shorter historical coverage than others.
+- Commodities use different standardized units (kg, liter, unit), so price levels should only be compared within the same unit.
+- 2026 is incomplete (January to October). Figures 3 and 4 mark this on the chart.
+- Very large YoY percentages (for example onions in 2023) partly reflect very low starting prices, so they should be read together with the price level in Figure 1.
 - The visualizations describe observed price movements and do not establish the causes of price changes.
 
 ## Conclusion
 
-The six visualizations provide different perspectives on food price movements in Egypt, including monthly trends, annual changes, YoY variations, descriptive seasonal patterns, and the latest available prices.
-
-Together, they help identify major price movements, compare commodity trends, and explore changes in food prices over the available observation period.
+Food prices in Egypt were relatively stable until about 2022 and rose sharply from 2023, with the largest year-over-year increases in 2023 and, for tomatoes and potatoes, again in 2026. Since 2025 year-over-year changes have been small for most commodities, although beef and milk are still rising (about +9% in October 2026), and prices remain far above their pre-2022 levels. Seasonal swings are small after removing the trend, except for tomatoes, potatoes, bananas and onions.

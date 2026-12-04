@@ -11,6 +11,7 @@ import math
 
 import pandas as pd
 import matplotlib.pyplot as plt
+from matplotlib.colors import TwoSlopeNorm
 
 
 # Project paths
@@ -21,6 +22,9 @@ INPUT_FILE = (
 )
 
 FIGURES_DIR = PROJECT_ROOT / "reports" / "figures"
+
+# Minimum observed months for a year to appear in the annual chart.
+MIN_MONTHS_PER_YEAR = 6
 
 
 def load_monthly_data():
@@ -51,6 +55,27 @@ def save_figure(fig, filename):
     print(f"Saved: {output_path.name}")
 
 
+def monthly_series(data, column):
+    """Return one column on a complete monthly index.
+
+    Missing months become NaN, so plotted lines show a real break
+    instead of a straight line drawn across the gap.
+    """
+    series = data.set_index("month")[column].sort_index().asfreq("MS")
+
+    # Start the line at the first real value.
+    first = series.first_valid_index()
+
+    return series.loc[first:]
+
+
+def period_note(df):
+    """Text such as '2026: data through Oct' for partial last years."""
+    last = df["month"].max()
+
+    return f"{last.year}: data through {last:%b}"
+
+
 def create_monthly_price_trends(df):
     """Figure 1: Monthly price trends for each commodity."""
 
@@ -72,15 +97,9 @@ def create_monthly_price_trends(df):
 
         for unit, unit_data in subset.groupby("standard_unit"):
 
-            unit_data = unit_data.sort_values("month")
-
-            unit_data.plot(
-                x="month",
-                y="monthly_median_price",
-                ax=ax,
-                label=unit,
-                legend=False
-            )
+            monthly_series(
+                unit_data, "monthly_median_price"
+            ).plot(ax=ax, label=unit, legend=False)
 
         ax.set_title(commodity)
         ax.set_xlabel("Month")
@@ -100,7 +119,7 @@ def create_monthly_price_trends(df):
         fontsize=17
     )
 
-    fig.tight_layout()
+    fig.tight_layout(rect=[0, 0, 1, 0.97])
 
     save_figure(fig, "01_monthly_price_trends.png")
 
@@ -108,9 +127,12 @@ def create_monthly_price_trends(df):
 def create_yoy_trends(df):
     """Figure 2: Monthly year-over-year percentage changes."""
 
-    yoy_data = df.dropna(subset=["yoy_change_pct"])
+    # Keep missing YoY months so gaps show as breaks, not straight lines.
+    yoy_data = df
 
-    commodities = sorted(yoy_data["commodity"].unique())
+    commodities = sorted(
+        df.loc[df["yoy_change_pct"].notna(), "commodity"].unique()
+    )
 
     columns = 3
     rows = math.ceil(len(commodities) / columns)
@@ -124,16 +146,11 @@ def create_yoy_trends(df):
 
     for ax, commodity in zip(axes.flat, commodities):
 
-        subset = yoy_data[
-            yoy_data["commodity"] == commodity
-        ].sort_values("month")
+        subset = yoy_data[yoy_data["commodity"] == commodity]
 
-        subset.plot(
-            x="month",
-            y="yoy_change_pct",
-            ax=ax,
-            legend=False
-        )
+        monthly_series(
+            subset, "yoy_change_pct"
+        ).plot(ax=ax, legend=False)
 
         ax.axhline(0, linewidth=1)
         ax.set_title(commodity)
@@ -150,7 +167,7 @@ def create_yoy_trends(df):
         fontsize=17
     )
 
-    fig.tight_layout()
+    fig.tight_layout(rect=[0, 0, 1, 0.97])
 
     save_figure(fig, "02_yoy_price_trends.png")
 
@@ -168,11 +185,13 @@ def create_annual_price_trends(df):
             as_index=False
         )
         .agg(
-            annual_median_price=(
-                "monthly_median_price", "median"
-            )
+            annual_median_price=("monthly_median_price", "median"),
+            months_observed=("monthly_median_price", "count"),
         )
     )
+
+    # Skip commodity-years with too few months to be representative.
+    annual = annual[annual["months_observed"] >= MIN_MONTHS_PER_YEAR]
 
     units = sorted(annual["standard_unit"].dropna().unique())
 
@@ -196,8 +215,15 @@ def create_annual_price_trends(df):
         pivot.plot(ax=ax, marker="o")
 
         ax.set_title(f"Annual Median Prices - {unit}")
-        ax.set_xlabel("Year")
-        ax.set_ylabel("Median Price (EGP)")
+        ax.set_xlabel(f"Year ({period_note(df)})")
+
+        # Beef is ~10x the other kg items, so use a log scale there.
+        if unit == "kg":
+            ax.set_yscale("log")
+            ax.set_ylabel("Median Price (EGP, log scale)")
+        else:
+            ax.set_ylabel("Median Price (EGP)")
+
         ax.grid(True, alpha=0.3)
         ax.legend(
             title="Commodity",
@@ -210,7 +236,7 @@ def create_annual_price_trends(df):
         fontsize=17
     )
 
-    fig.tight_layout()
+    fig.tight_layout(rect=[0, 0, 1, 0.95])
 
     save_figure(fig, "03_annual_price_trends.png")
 
@@ -232,14 +258,29 @@ def create_yoy_heatmap(df):
 
     fig, ax = plt.subplots(figsize=(15, 8))
 
+    # Fixed colour range with 0% in the middle, so one extreme cell
+    # (Onions 2023) does not wash out every other cell.
+    norm = TwoSlopeNorm(vmin=-50, vcenter=0, vmax=150)
+
     image = ax.imshow(
         yearly_yoy,
         aspect="auto",
-        cmap="RdYlGn_r"
+        cmap="RdYlGn_r",
+        norm=norm
     )
 
+    # Mark an incomplete last year on the axis.
+    last_month = df["month"].max()
+
+    year_labels = [
+        f"{year}\n(to {last_month:%b})"
+        if year == last_month.year and last_month.month < 12
+        else str(year)
+        for year in yearly_yoy.columns
+    ]
+
     ax.set_xticks(range(len(yearly_yoy.columns)))
-    ax.set_xticklabels(yearly_yoy.columns)
+    ax.set_xticklabels(year_labels)
 
     ax.set_yticks(range(len(yearly_yoy.index)))
     ax.set_yticklabels(yearly_yoy.index)
@@ -253,7 +294,8 @@ def create_yoy_heatmap(df):
     fig.colorbar(
         image,
         ax=ax,
-        label="Average YoY Change (%)"
+        label="Average YoY Change (%)  (colour scale capped at 150%)",
+        extend="max"
     )
 
     fig.tight_layout()
@@ -261,24 +303,42 @@ def create_yoy_heatmap(df):
     save_figure(fig, "04_yoy_heatmap.png")
 
 
+def trend_adjusted_index(df):
+    """Monthly price relative to its own 12-month moving average.
+
+    Dividing by the moving average removes the long-term price trend,
+    so what remains is the repeating month-to-month pattern.
+    """
+
+    parts = []
+
+    for commodity, group in df.groupby("commodity"):
+
+        series = (
+            group.set_index("month")["monthly_median_price"]
+            .sort_index()
+            .asfreq("MS")
+        )
+
+        trend = series.rolling(
+            12, center=True, min_periods=9
+        ).mean()
+
+        parts.append(
+            pd.DataFrame({
+                "commodity": commodity,
+                "calendar_month": series.index.month,
+                "price_index": (series / trend * 100).to_numpy(),
+            })
+        )
+
+    return pd.concat(parts, ignore_index=True)
+
+
 def create_seasonal_patterns(df):
-    """Figure 5: Monthly seasonal price patterns."""
+    """Figure 5: Monthly seasonal price patterns (trend removed)."""
 
-    data = df.copy()
-
-    data["calendar_month"] = data["month"].dt.month
-
-    # Normalize each commodity relative to its own average price.
-    commodity_average = (
-        data.groupby("commodity")["monthly_median_price"]
-        .transform("mean")
-    )
-
-    data["price_index"] = (
-        data["monthly_median_price"]
-        / commodity_average
-        * 100
-    )
+    data = trend_adjusted_index(df)
 
     seasonal = (
         data.groupby(
@@ -298,16 +358,20 @@ def create_seasonal_patterns(df):
 
     fig, ax = plt.subplots(figsize=(14, 7))
 
+    # tab20 has enough distinct colours for 13 commodities.
     seasonal.plot(
         ax=ax,
-        marker="o"
+        marker="o",
+        colormap="tab20"
     )
 
     ax.axhline(100, linestyle="--", linewidth=1)
 
-    ax.set_title("Seasonal Food Price Patterns")
+    ax.set_title("Seasonal Food Price Patterns (trend removed)")
     ax.set_xlabel("Calendar Month")
-    ax.set_ylabel("Price Index (Average = 100)")
+    ax.set_ylabel("Price Index (12-month moving average = 100)")
+    ax.set_xticks(range(12))
+    ax.set_xticklabels(seasonal.index)
     ax.grid(True, alpha=0.3)
 
     ax.legend(
@@ -329,6 +393,14 @@ def create_latest_prices(df):
         .groupby("commodity", as_index=False)
         .tail(1)
     )
+
+    # State which month(s) "latest" refers to.
+    dates = latest["month"].drop_duplicates().sort_values()
+
+    if len(dates) == 1:
+        date_label = f"{dates.iloc[0]:%b %Y}"
+    else:
+        date_label = f"{dates.iloc[0]:%b %Y} to {dates.iloc[-1]:%b %Y}"
 
     units = sorted(latest["standard_unit"].dropna().unique())
 
@@ -359,11 +431,11 @@ def create_latest_prices(df):
         ax.grid(axis="x", alpha=0.3)
 
     fig.suptitle(
-        "Latest Available Food Prices by Commodity",
+        f"Latest Available Food Prices by Commodity ({date_label})",
         fontsize=17
     )
 
-    fig.tight_layout()
+    fig.tight_layout(rect=[0, 0, 1, 0.95])
 
     save_figure(fig, "06_latest_commodity_prices.png")
 
