@@ -43,7 +43,7 @@ All figures are generated automatically by `src/visualization.py` from `data/int
 
 ![Latest available food prices](figures/06_latest_commodity_prices.png)
 
-**Finding:** In October 2026 (the latest month for all commodities), beef meat is by far the most expensive kg item at about 453 EGP/kg, followed by bananas (40.7), sugar (40.0) and packaged rice (39.1), while onions are the cheapest at about 20 EGP/kg; milk is 36.4 EGP/liter. Chicken (139.5) and eggs (4.4) share the "unit" panel but are not directly comparable, because a unit appears to mean a whole bird for chicken and a single egg for eggs.
+**Finding:** In October 2026 (the latest month for all commodities), beef meat is by far the most expensive kg item at about 453 EGP/kg, followed by bananas (40.7), sugar (40.0) and packaged rice (39.1), while onions are the cheapest at about 20 EGP/kg; milk is 36.4 EGP/liter. Chicken (139.5) and eggs (4.4) are priced per unit and should not be compared directly.
 
 ---
 
@@ -53,7 +53,6 @@ All figures are generated automatically by `src/visualization.py` from `data/int
 - Some months are missing. Bananas, eggs and wheat have no data for June to September 2021, onions are missing 9 months between June 2021 and March 2022, and several other commodities miss one or two months. Charts show these gaps as breaks in the line instead of connecting across them.
 - Year-over-year change compares each month with the same month of the previous year, matched by date. It is empty when the previous year's month is missing (159 of 1,452 rows).
 - Each commodity has one observation per month, so the monthly median equals the reported national-average value.
-- The dataset contains retail prices only; wholesale records were not available in the cleaned dataset.
 - All available observations represent the National Average market.
 - Commodities use different standardized units (kg, liter, unit), so price levels should only be compared within the same unit.
 - 2026 is incomplete (January to October). Figures 3 and 4 mark this on the chart.
