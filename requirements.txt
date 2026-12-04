@@ -3,3 +3,4 @@ pytest
 beautifulsoup4
 requests
 matplotlib
+PyYAML

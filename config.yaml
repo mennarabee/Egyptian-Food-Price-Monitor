@@ -1,0 +1,48 @@
+project:
+  name: Egyptian Food Price Monitor
+  version: 1.0.0
+
+paths:
+  interim_data: data/interim
+  final_data: data/final
+  reports: reports
+  logs: logs
+
+input_files:
+  monthly_prices: monthly_prices.csv
+  cleaned_prices: cleaned_prices.csv
+  governorates: governorates.csv
+  market_governorate_matches: market_governorate_match_review.csv
+  inflation: inflation.csv
+  exchange_rate: exchange_rate.csv
+
+validation:
+  date_range:
+    start: "2015-01-01"
+    end: "2026-10-01"
+
+  expected_missing_indicator_years:
+    - 2026
+
+  allowed_price_types:
+    - RETAIL
+    - WHOLESALE
+
+  allowed_geographic_levels:
+    - national
+    - governorate
+
+  require_positive_prices: true
+
+pipeline:
+  fail_on_validation_errors: true
+  save_reports: true
+  export_final_dataset: true
+  generate_data_dictionary: true
+
+logging:
+  level: INFO
+  file: pipeline.log
+  format: "%(asctime)s - %(levelname)s - %(message)s"
+  console: true
+  file_enabled: true
