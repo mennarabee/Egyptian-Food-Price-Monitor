@@ -128,6 +128,15 @@ def run_pipeline():
         else:
             logger.info("All validation checks passed.")
 
+            logger.info("Generating visualization outputs...")
+            from src.visualization import generate_visualizations
+
+            generate_visualizations(
+                monthly_df=datasets["monthly_prices"],
+                cleaned_df=datasets["cleaned_prices"],
+                integration_report=integration_report,
+            )
+
         # Step 6: Export final dataset
         if pipeline_config["export_final_dataset"]:
             logger.info("Exporting final dataset...")
