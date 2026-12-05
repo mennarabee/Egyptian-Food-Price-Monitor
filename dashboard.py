@@ -1,6 +1,7 @@
 from pathlib import Path
 import base64
 import json
+import re
 
 import pandas as pd
 from dash import Dash, Input, Output, ctx, dcc, html, dash_table
@@ -145,6 +146,90 @@ def image_to_base64(image_path):
         return f"data:image/png;base64,{encoded}"
     except OSError:
         return None
+
+
+def visualization_notes_card():
+    """Render visualization notes and resolve local figure images directly.
+
+    Dash Markdown does not reliably resolve relative image paths from a report
+    file. Render each local image as a native Dash Img component instead.
+    """
+    markdown = read_markdown("visualization_notes.md")
+    image_pattern = re.compile(r"!\[([^\]]*)\]\((.*?)\)")
+    elements = []
+    last_end = 0
+
+    for match in image_pattern.finditer(markdown):
+        text_before = markdown[last_end:match.start()].strip()
+        if text_before:
+            elements.append(
+                dcc.Markdown(
+                    text_before,
+                    style={
+                        "color": "#475569",
+                        "lineHeight": "1.75",
+                        "fontSize": "14px",
+                        "overflowWrap": "anywhere",
+                    },
+                )
+            )
+
+        alt_text, raw_target = match.groups()
+        # Remove an optional Markdown title and angle-bracket URL wrapper.
+        target = raw_target.strip().split(' "', 1)[0].strip().strip("<>")
+        image_name = target.replace("\\", "/").split("/")[-1]
+        image_path = FIGURES_DIR / image_name
+
+        if image_path.is_file():
+            image_src = image_to_base64(image_path)
+            if image_src:
+                elements.append(
+                    html.Img(
+                        src=image_src,
+                        alt=alt_text or image_name,
+                        style={
+                            "display": "block",
+                            "width": "100%",
+                            "height": "auto",
+                            "maxWidth": "100%",
+                            "borderRadius": "8px",
+                            "margin": "12px 0 20px",
+                        },
+                    )
+                )
+            else:
+                elements.append(html.P(f"Could not read figure: {image_name}"))
+        else:
+            elements.append(
+                html.P(
+                    f"Figure not found: {image_name}",
+                    style={"color": "#b45309", "fontSize": "13px"},
+                )
+            )
+
+        last_end = match.end()
+
+    remaining = markdown[last_end:].strip()
+    if remaining:
+        elements.append(
+            dcc.Markdown(
+                remaining,
+                style={
+                    "color": "#475569",
+                    "lineHeight": "1.75",
+                    "fontSize": "14px",
+                    "overflowWrap": "anywhere",
+                },
+            )
+        )
+
+    return html.Div(
+        [
+            html.H3("Visualization Notes", style={"color": COLORS["text"], "marginTop": "0"}),
+            *elements,
+        ],
+        style={**CARD_STYLE, "marginBottom": "20px"},
+    )
 
 
 def find_report_file(patterns):
@@ -837,10 +922,7 @@ def visualizations_page():
                 "These are displayed directly from reports/figures.",
             ),
             html.Div(cards, className="figures-grid"),
-            markdown_card(
-                "Visualization Notes",
-                "visualization_notes.md",
-            ),
+            visualization_notes_card(),
         ]
     )
 
