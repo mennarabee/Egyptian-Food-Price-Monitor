@@ -62,6 +62,7 @@ def normalize_name(name):
 # 3. Main Processing
 
 def main():
+    INTERIM.mkdir(parents=True, exist_ok=True)
 
     series = []
 
@@ -147,6 +148,7 @@ def main():
     print("Total series:", len(series_df))
     print("Series breakdown saved.")
     print("Market matching review saved.")
+    return series_df, review_df
 
 
 if __name__ == "__main__":

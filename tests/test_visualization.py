@@ -195,55 +195,50 @@ def test_each_visualization_creates_its_figure(
     assert output_file.stat().st_size > 0
 
 
-def test_generate_visualizations_runs_all_six_functions(
-    monthly_data, monkeypatch
+def test_generate_visualizations_runs_all_twelve_functions(
+    monthly_data, tmp_path, monkeypatch
 ):
     calls = []
 
+    monkeypatch.setattr(visualization, "FIGURES_DIR", tmp_path)
     monkeypatch.setattr(
         visualization, "load_monthly_data", lambda: monthly_data.copy()
     )
     monkeypatch.setattr(
-        visualization,
-        "create_monthly_price_trends",
-        lambda df: calls.append("monthly"),
-    )
-    monkeypatch.setattr(
-        visualization,
-        "create_yoy_trends",
-        lambda df: calls.append("yoy"),
-    )
-    monkeypatch.setattr(
-        visualization,
-        "create_annual_price_trends",
-        lambda df: calls.append("annual"),
-    )
-    monkeypatch.setattr(
-        visualization,
-        "create_yoy_heatmap",
-        lambda df: calls.append("heatmap"),
-    )
-    monkeypatch.setattr(
-        visualization,
-        "create_seasonal_patterns",
-        lambda df: calls.append("seasonal"),
-    )
-    monkeypatch.setattr(
-        visualization,
-        "create_latest_prices",
-        lambda df: calls.append("latest"),
+        visualization, "load_preclean_long_data", pd.DataFrame
     )
 
-    visualization.generate_visualizations()
-
-    assert calls == [
-        "monthly",
-        "yoy",
-        "annual",
-        "heatmap",
-        "seasonal",
-        "latest",
+    visualization_functions = [
+        ("create_monthly_price_trends", "01_monthly_price_trends.png"),
+        ("create_yoy_trends", "02_yoy_price_trends.png"),
+        ("create_annual_price_trends", "03_annual_price_trends.png"),
+        ("create_yoy_heatmap", "04_yoy_heatmap.png"),
+        ("create_seasonal_patterns", "05_seasonal_price_patterns.png"),
+        ("create_latest_prices", "06_latest_commodity_prices.png"),
+        ("create_missing_value_comparison", "07_missing_values_before_after.png"),
+        ("create_price_distribution_comparison", "08_price_distribution_before_after.png"),
+        ("create_merge_match_status", "09_main_merge_match_status.png"),
+        ("create_wheat_rice_retail_trends", "10_wheat_flour_rice_retail_trends.png"),
+        ("create_unit_conversion_comparison", "11_prices_before_after_unit_conversion.png"),
+        ("create_latest_month_yoy", "12_latest_month_yoy_by_commodity.png"),
     ]
+    for function_name, filename in visualization_functions:
+        def record_call(*args, name=function_name, output=filename, **kwargs):
+            calls.append(name)
+            (tmp_path / output).write_bytes(b"mock figure")
+
+        monkeypatch.setattr(visualization, function_name, record_call)
+
+    result = visualization.generate_visualizations(
+        cleaned_df=pd.DataFrame(),
+        integration_report={},
+    )
+
+    expected_functions = [name for name, _ in visualization_functions]
+    expected_paths = [tmp_path / filename for _, filename in visualization_functions]
+    assert calls == expected_functions
+    assert [calls.count(name) for name in expected_functions] == [1] * 12
+    assert result == expected_paths
 
 def test_monthly_price_trends_handles_empty_data(capsys):
     empty_data = pd.DataFrame()

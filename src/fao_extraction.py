@@ -17,11 +17,18 @@ Run from the project root:
 """
 from __future__ import annotations
 
-import hashlib
+import argparse
+import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
+from src.raw_manifest import (
+    build_manifest as build_source_manifest,
+    sha256_file,
+    timestamped_snapshot_path,
+    write_manifest,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "data" / "raw"
@@ -62,46 +69,122 @@ def load_raw(path: Path) -> pd.DataFrame:
                        dtype={HEADER_MARKER: "string"})
 
 
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
 def build_manifest() -> pd.DataFrame:
-    created = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    rows = []
+    """Build provenance for every recognized raw source snapshot."""
     for item in RAW_FILES:
         path = RAW_DIR / item["file"]
         if not path.exists():
             raise FileNotFoundError(f"Missing raw file: {path}")
-        df = load_raw(path)
-        modified = datetime.fromtimestamp(path.stat().st_mtime, tz=timezone.utc)
-        rows.append({
-            "file_name": path.name,
-            "file_path": path.relative_to(ROOT).as_posix(),
-            "source_url": SOURCE_URL,
-            # File modification time ~ download time, if the file was not copied
-            # with a new timestamp. See README for how to record it exactly.
-            "retrieved_at_utc": modified.isoformat(timespec="seconds"),
-            "manifest_created_utc": created,
-            "file_size_bytes": path.stat().st_size,
-            "sha256": sha256_file(path),
-            "row_count": len(df),
-            "column_count": df.shape[1],
-            "skiprows_used": detect_skiprows(path),
-            "notes": item["notes"],
-        })
-    return pd.DataFrame(rows)
+    return build_source_manifest(raw_dir=RAW_DIR, project_root=ROOT)
 
 
-def main() -> None:
+def archive_current_fao_snapshots() -> list[Path]:
+    """Copy current manual FAO exports before an operator replaces them."""
+    # Establish and validate hashes before creating archival copies.
+    write_manifest(build_manifest(), raw_dir=RAW_DIR)
+    archived_paths = []
+    for item in RAW_FILES:
+        source = RAW_DIR / item["file"]
+        archive, _ = timestamped_snapshot_path(
+            RAW_DIR,
+            source.stem,
+            source.suffix,
+        )
+        shutil.copyfile(source, archive)
+        archived_paths.append(archive)
+
     manifest = build_manifest()
-    out = RAW_DIR / "MANIFEST.csv"
-    manifest.to_csv(out, index=False, encoding="utf-8-sig")
-    print(manifest[["file_name", "row_count", "column_count", "sha256"]].to_string(index=False))
+    for archive in archived_paths:
+        mask = manifest["file"].eq(archive.name)
+        index = manifest.index[mask][0]
+        manifest.loc[index, "retrieval_time_status"] = (
+            "archived_copy_original_time_unknown"
+        )
+        manifest.loc[index, "notes"] = (
+            f"{manifest.loc[index, 'notes']} Archived before manual refresh; "
+            "original source retrieval time is unknown."
+        )
+    write_manifest(manifest, raw_dir=RAW_DIR)
+    return archived_paths
+
+
+def apply_operator_retrieval_times(
+    manifest: pd.DataFrame,
+    specifications: list[str],
+) -> pd.DataFrame:
+    """Apply operator-recorded UTC times for manually downloaded FAO files."""
+    allowed_files = {item["file"] for item in RAW_FILES}
+    updated = manifest.copy()
+    for specification in specifications:
+        try:
+            file_name, value = specification.split("=", 1)
+        except ValueError as error:
+            raise ValueError(
+                "Retrieval time must use FILE=ISO_8601_WITH_TIMEZONE format"
+            ) from error
+        if file_name not in allowed_files:
+            raise ValueError(f"Not a configured manual FAO file: {file_name}")
+        timestamp_text = value.strip()
+        if timestamp_text.endswith("Z"):
+            timestamp_text = timestamp_text[:-1] + "+00:00"
+        try:
+            timestamp = datetime.fromisoformat(timestamp_text)
+        except ValueError as error:
+            raise ValueError(f"Invalid retrieval timestamp: {value}") from error
+        if timestamp.tzinfo is None or timestamp.utcoffset() is None:
+            raise ValueError("Retrieval timestamps must include a UTC offset")
+        timestamp = timestamp.astimezone(timezone.utc)
+        utc_value = timestamp.isoformat(timespec="seconds")
+
+        mask = updated["file"].eq(file_name)
+        if int(mask.sum()) != 1:
+            raise ValueError(f"Expected one current manifest row for {file_name}")
+        index = updated.index[mask][0]
+        existing_time = updated.loc[index, "retrieved_at_utc"]
+        if existing_time and existing_time != utc_value:
+            raise ValueError(
+                f"Refusing to replace an existing retrieval time for {file_name}"
+            )
+        updated.loc[index, "retrieved_at_utc"] = utc_value
+        updated.loc[index, "retrieval_time_status"] = "operator_supplied_utc"
+    return updated
+
+
+def main(argv=None) -> None:
+    parser = argparse.ArgumentParser(
+        description="Profile manually exported FAO files and update raw provenance."
+    )
+    parser.add_argument(
+        "--archive-current",
+        action="store_true",
+        help="Copy current FAO snapshots before manually replacing them.",
+    )
+    parser.add_argument(
+        "--retrieval-time",
+        action="append",
+        default=[],
+        metavar="FILE=ISO_8601_WITH_TIMEZONE",
+        help="Record a verified operator-known UTC retrieval time; repeat per file.",
+    )
+    args = parser.parse_args(argv)
+
+    if args.archive_current and args.retrieval_time:
+        parser.error("Use --archive-current before export, without retrieval times")
+    if args.archive_current:
+        archived = archive_current_fao_snapshots()
+        print("Archived current FAO snapshots:")
+        for path in archived:
+            print(f"- {path}")
+        return
+
+    manifest = build_manifest()
+    if args.retrieval_time:
+        manifest = apply_operator_retrieval_times(
+            manifest,
+            args.retrieval_time,
+        )
+    out = write_manifest(manifest, raw_dir=RAW_DIR)
+    print(manifest[["file", "rows", "retrieved_at_utc", "sha256"]].to_string(index=False))
     print(f"\nManifest written to {out}")
 
 

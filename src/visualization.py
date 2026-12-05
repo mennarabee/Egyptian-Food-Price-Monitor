@@ -13,7 +13,6 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.colors import TwoSlopeNorm
-from matplotlib.patches import Patch
 
 
 # Project paths
@@ -573,27 +572,22 @@ def create_missing_value_comparison(preclean_df, cleaned_df):
 
     before_pct = preclean_df[common_columns].isna().mean().mul(100)
     after_pct = cleaned_df[common_columns].isna().mean().mul(100)
-    y = np.arange(len(common_columns))
-    height = 0.36
+    plot_data = pd.DataFrame(
+        {
+            f"Before cleaning (n={len(preclean_df):,})": before_pct,
+            f"After cleaning (n={len(cleaned_df):,})": after_pct,
+        },
+        index=common_columns,
+    )
 
     fig_height = max(6, 0.38 * len(common_columns))
     fig, ax = plt.subplots(figsize=(12, fig_height))
-    ax.barh(
-        y - height / 2,
-        before_pct.to_numpy(),
-        height=height,
-        label=f"Before cleaning (n={len(preclean_df):,})",
-        color="#4C78A8",
+    plot_data.plot(
+        kind="barh",
+        ax=ax,
+        width=0.8,
+        color=["#4C78A8", "#F58518"],
     )
-    ax.barh(
-        y + height / 2,
-        after_pct.to_numpy(),
-        height=height,
-        label=f"After cleaning (n={len(cleaned_df):,})",
-        color="#F58518",
-    )
-    ax.set_yticks(y)
-    ax.set_yticklabels(common_columns)
     ax.invert_yaxis()
     ax.set_xlim(0, 100)
     ax.set_xlabel("Missing values (%)")
@@ -672,23 +666,29 @@ def create_price_distribution_comparison(preclean_df, cleaned_df):
             bins = np.array([value - padding, value + padding])
 
         if len(before):
-            ax.hist(
+            pd.Series(
                 before,
+                name=f"Before cleaning (n={len(before):,})",
+            ).plot.hist(
+                ax=ax,
                 bins=bins,
                 histtype="step",
                 linewidth=1.8,
                 linestyle="--",
                 color="#4C78A8",
-                label=f"Before cleaning (n={len(before):,})",
+                legend=True,
             )
         if len(after):
-            ax.hist(
+            pd.Series(
                 after,
+                name=f"After cleaning (n={len(after):,})",
+            ).plot.hist(
+                ax=ax,
                 bins=bins,
                 histtype="step",
                 linewidth=1.8,
                 color="#F58518",
-                label=f"After cleaning (n={len(after):,})",
+                legend=True,
             )
 
         ax.set_title(unit.capitalize())
@@ -716,7 +716,14 @@ def create_merge_match_status(integration_report):
         raise ValueError("Merge counts cannot be negative.")
 
     fig, ax = plt.subplots(figsize=(9, 5))
-    bars = ax.bar(labels, values, color=["#59A14F", "#E15759", "#F28E2B"])
+    plot_data = pd.DataFrame({"Rows": values}, index=labels)
+    plot_data.plot(
+        kind="bar",
+        ax=ax,
+        legend=False,
+        color=["#59A14F", "#E15759", "#F28E2B"],
+    )
+    bars = ax.containers[0]
     ax.set_ylabel("Rows")
     ax.set_title("Main Merge: Matched and One-Side-Only Rows")
     ax.grid(axis="y", alpha=0.3)
@@ -802,63 +809,31 @@ def create_unit_conversion_comparison(cleaned_df):
         figsize=(max(12, min(18, 0.9 * data["commodity"].nunique() + 6)), 4.6 * len(panels)),
         squeeze=False,
     )
-    legend_handles = [
-        Patch(facecolor="white", edgecolor="#4C566A", linestyle="--", label="Raw price"),
-        Patch(facecolor="#4C78A8", edgecolor="#4C78A8", alpha=0.35, label="Standard price"),
-    ]
 
     for ax, (keys, panel) in zip(axes.flat, panels):
         price_type, market, unit = keys
         commodities = sorted(panel["commodity"].dropna().unique())
-        raw_values = []
-        standard_values = []
-        labels = []
+        box_data = {}
         for commodity in commodities:
             group = panel.loc[panel["commodity"].eq(commodity)]
             raw = group["raw_price"].dropna().to_numpy()
             standard = group["standard_price"].dropna().to_numpy()
             if len(raw) or len(standard):
-                raw_values.append(raw)
-                standard_values.append(standard)
-                labels.append(commodity)
+                box_data[f"{commodity}\nRaw"] = pd.Series(raw)
+                box_data[f"{commodity}\nStandard"] = pd.Series(standard)
 
-        positions = np.arange(1, len(labels) + 1)
-        if len(positions):
-            standard_boxes = ax.boxplot(
-                standard_values,
-                positions=positions,
-                widths=0.42,
+        if box_data:
+            pd.DataFrame(box_data).plot(
+                kind="box",
+                ax=ax,
                 patch_artist=True,
                 showfliers=False,
+                rot=40,
             )
-            for box in standard_boxes["boxes"]:
-                box.set_facecolor("#4C78A8")
-                box.set_edgecolor("#2F5597")
-                box.set_alpha(0.35)
-
-            raw_boxes = ax.boxplot(
-                raw_values,
-                positions=positions,
-                widths=0.62,
-                patch_artist=True,
-                showfliers=False,
-            )
-            for box in raw_boxes["boxes"]:
-                box.set_facecolor("none")
-                box.set_edgecolor("#4C566A")
-                box.set_linestyle("--")
-                box.set_linewidth(1.4)
-            for median in raw_boxes["medians"]:
-                median.set_color("#4C566A")
-                median.set_linestyle("--")
-
-            ax.set_xticks(positions)
-            ax.set_xticklabels(labels, rotation=40, ha="right")
 
         ax.set_title(f"{price_type} — {market} — {unit}")
         ax.set_ylabel(f"Price (EGP / {unit})")
         ax.grid(axis="y", alpha=0.3)
-        ax.legend(handles=legend_handles, loc="best")
 
     factors = data["conversion_factor"].dropna().unique()
     if len(factors) == 1 and np.isclose(factors[0], 1.0):
@@ -917,13 +892,18 @@ def create_latest_month_yoy(monthly_df):
 
     fig_height = max(5, 0.38 * len(ordered))
     fig, ax = plt.subplots(figsize=(11, fig_height))
-    positions = np.arange(len(ordered))
     available_labels = set(available["chart_label"])
-    valid_mask = ordered["chart_label"].isin(available_labels)
-    valid_positions = positions[valid_mask.to_numpy()]
-    valid_values = ordered.loc[valid_mask, "yoy_change_pct"].to_numpy(dtype=float)
-    bars = ax.barh(valid_positions, valid_values, color="#4C78A8")
-    for bar, value in zip(bars, valid_values):
+    plot_data = ordered.set_index("chart_label")[["yoy_change_pct"]]
+    plot_data.plot(
+        kind="barh",
+        ax=ax,
+        legend=False,
+        color="#4C78A8",
+    )
+    bars = ax.containers[0]
+    for bar, value in zip(bars, ordered["yoy_change_pct"]):
+        if pd.isna(value):
+            continue
         offset = 3 if value >= 0 else -3
         ax.annotate(
             f"{value:.1f}%",
@@ -935,12 +915,16 @@ def create_latest_month_yoy(monthly_df):
             fontsize=8,
         )
 
-    for position, is_valid in zip(positions, valid_mask.to_numpy()):
-        if not is_valid:
-            ax.text(x_min + 0.01 * span, position, "N/A", va="center", fontsize=8)
+    for bar, label in zip(bars, ordered["chart_label"]):
+        if label not in available_labels:
+            ax.text(
+                x_min + 0.01 * span,
+                bar.get_y() + bar.get_height() / 2,
+                "N/A",
+                va="center",
+                fontsize=8,
+            )
 
-    ax.set_yticks(positions)
-    ax.set_yticklabels(ordered["chart_label"])
     ax.axvline(0, color="#555555", linewidth=0.9)
     ax.set_xlim(x_min, x_max)
     ax.set_xlabel("Year-over-year price change (%)")

@@ -1,4 +1,5 @@
 import logging
+import time
 import yaml
 from src.integration import (
     load_integration_data,
@@ -18,6 +19,15 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 LOGS_DIR = PROJECT_ROOT / "logs"
 CONFIG_PATH = PROJECT_ROOT / "config.yaml"
+
+
+class UTCFormatter(logging.Formatter):
+    """Format log timestamps in UTC and label them explicitly."""
+
+    converter = time.gmtime
+
+    def formatTime(self, record, datefmt=None):
+        return f"{super().formatTime(record, datefmt)} UTC"
 
 
 def load_config():
@@ -62,12 +72,16 @@ def setup_logging(config=None):
         force=True,
     )
 
+    formatter = UTCFormatter(logging_config["format"])
+    for handler in logging.getLogger().handlers:
+        handler.setFormatter(formatter)
+
     return logging.getLogger(__name__)
 
 
 def run_pipeline():
     """
-    Execute the complete offline data integration pipeline.
+    Rebuild the project outputs offline from saved raw source files.
     """
 
     config = load_config()
@@ -81,15 +95,56 @@ def run_pipeline():
             config["project"]["name"]
         )
 
-        # Step 1: Load local datasets
-        logger.info("Loading local datasets...")
-        datasets = load_integration_data(config)
+        # Rebuild source-derived inputs from local snapshots only.
+        logger.info("Profiling saved raw FAO inputs...")
+        from src.fao_profiling import main as profile_fao_data
 
-        # Step 2: Integrate datasets
+        profile_fao_data()
+
+        logger.info("Rebuilding governorates from saved Wikipedia HTML...")
+        from src.wikipedia_scraper import process_cached_page
+
+        governorates_df = process_cached_page()
+
+        logger.info("Rebuilding FAO series metadata and market review...")
+        from src.text_processing import main as process_fao_series
+
+        _, market_review_df = process_fao_series()
+
+        logger.info("Rebuilding World Bank indicators from saved raw JSON...")
+        from src.world_bank_api import process_saved_data
+
+        indicator_data = process_saved_data()
+
+        # Run existing cleaning and transformation implementations on this run's data.
+        logger.info("Cleaning saved raw FAO observations...")
+        from src.cleaning import main as clean_fao_data
+
+        cleaned_df = clean_fao_data()
+
+        logger.info("Transforming current cleaned observations...")
+        from src.transformation import transform_data
+
+        monthly_df = transform_data(cleaned_df)
+
+        # Pass current-run frames directly to integration; do not reload stale CSVs.
+        logger.info("Preparing current-run integration inputs...")
+        datasets = load_integration_data(
+            config,
+            generated_data={
+                "monthly_prices": monthly_df,
+                "cleaned_prices": cleaned_df,
+                "governorates": governorates_df,
+                "market_review": market_review_df,
+                "inflation": indicator_data["inflation"],
+                "exchange_rate": indicator_data["exchange_rate"],
+            },
+        )
+
+        # Integrate, validate, and publish the newly generated datasets.
         logger.info("Integrating datasets...")
         final_df, integration_report = integrate_datasets(datasets)
 
-        # Step 3: Validate final dataset
         logger.info("Running validation checks...")
         validation_report = validate_dataset(final_df, config)
 
@@ -97,7 +152,6 @@ def run_pipeline():
             validation_report["status"] == "FAIL"
         ]
 
-        # Step 4: Save reports
         if pipeline_config["save_reports"]:
             logger.info("Saving integration report...")
             save_integration_report(integration_report, config)
@@ -107,7 +161,6 @@ def run_pipeline():
         else:
             logger.info("Report saving is disabled.")
 
-        # Step 5: Handle validation failures
         if not failed_checks.empty:
 
             logger.warning(
@@ -137,14 +190,12 @@ def run_pipeline():
                 integration_report=integration_report,
             )
 
-        # Step 6: Export final dataset
         if pipeline_config["export_final_dataset"]:
             logger.info("Exporting final dataset...")
             save_final_dataset(final_df, config)
         else:
             logger.info("Final dataset export is disabled.")
 
-        # Step 7: Generate data dictionary
         if pipeline_config["generate_data_dictionary"]:
             logger.info("Generating data dictionary...")
             save_data_dictionary(final_df, config)
