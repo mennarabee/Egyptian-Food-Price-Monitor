@@ -7,11 +7,16 @@
 # 1. Import Libraries
 
 import re
+import time
 import requests
 import pandas as pd
 
+from datetime import datetime, timezone
 from pathlib import Path
 from bs4 import BeautifulSoup
+from urllib.robotparser import RobotFileParser
+
+from src.raw_manifest import record_source_snapshot, timestamped_snapshot_path
 
 
 # 2. Project Configuration
@@ -21,6 +26,14 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 WIKIPEDIA_URL = (
     "https://en.wikipedia.org/wiki/Subdivisions_of_Egypt"
 )
+ROBOTS_URL = "https://en.wikipedia.org/robots.txt"
+USER_AGENT = (
+    "EgyptianFoodPriceMonitorBot/1.0 "
+    "(https://github.com/mennarabee/Egyptian-Food-Price-Monitor) "
+    "Python-requests"
+)
+MIN_REQUEST_INTERVAL_SECONDS = 1.0
+_last_request_monotonic = None
 
 RAW_DIR = PROJECT_ROOT / "data" / "raw"
 INTERIM_DIR = PROJECT_ROOT / "data" / "interim"
@@ -52,69 +65,110 @@ def clean_footnotes(text):
 
 # 5. Download and Cache Wikipedia Page
 
-def download_wikipedia_page():
+def _cached_page_candidates():
+    versioned = sorted(
+        RAW_DIR.glob("wikipedia_governorates_*.html"),
+        key=lambda path: path.name,
+        reverse=True,
+    )
+    return versioned + ([CACHE_FILE] if CACHE_FILE.exists() else [])
 
-    # Reuse cached HTML if available
-    if CACHE_FILE.exists() and CACHE_FILE.stat().st_size > 0:
 
-        try:
-
-            cached_html = CACHE_FILE.read_text(
-                encoding="utf-8"
-            )
-
-            # Validate cached HTML
-            find_governorates_table(cached_html)
-
-            print("Using cached Wikipedia page.")
-
-            return cached_html
-
-        except (ValueError, UnicodeDecodeError):
-
-            print(
-                "Cached page is invalid. "
-                "Downloading a new copy."
-            )
-
-    else:
-
-        print("Downloading Wikipedia page...")
-
-    headers = {
-        "User-Agent": (
-            "EgyptianFoodPriceMonitor/1.0 "
-            "(educational data project)"
-        )
-    }
-
+def _paced_get(url, headers, minimum_interval=MIN_REQUEST_INTERVAL_SECONDS):
+    """Issue a request after the configured interval from the prior request."""
+    global _last_request_monotonic
+    if _last_request_monotonic is not None:
+        elapsed = time.monotonic() - _last_request_monotonic
+        wait = max(0.0, minimum_interval - elapsed)
+        if wait:
+            time.sleep(wait)
     try:
+        return requests.get(url, headers=headers, timeout=20)
+    finally:
+        # Count failed requests too; the server still received the request.
+        _last_request_monotonic = time.monotonic()
 
-        response = requests.get(
-            WIKIPEDIA_URL,
-            headers=headers,
-            timeout=20
+
+def _robots_crawl_delay(headers):
+    try:
+        response = _paced_get(ROBOTS_URL, headers)
+    except requests.RequestException as error:
+        raise RuntimeError(
+            f"Could not verify Wikipedia robots.txt; refusing to scrape: {error}"
+        ) from error
+
+    # An absent robots.txt has no disallow rules. Other HTTP errors fail closed.
+    if response.status_code == 404:
+        return MIN_REQUEST_INTERVAL_SECONDS
+    try:
+        response.raise_for_status()
+    except requests.RequestException as error:
+        raise RuntimeError(
+            f"Could not verify Wikipedia robots.txt; refusing to scrape: {error}"
+        ) from error
+
+    parser = RobotFileParser()
+    parser.set_url(ROBOTS_URL)
+    parser.parse(response.text.splitlines())
+    if not parser.can_fetch(USER_AGENT, WIKIPEDIA_URL):
+        raise RuntimeError(
+            "Wikipedia robots.txt disallows this scraper; page was not requested."
         )
 
+    crawl_delay = parser.crawl_delay(USER_AGENT) or 0
+    return max(MIN_REQUEST_INTERVAL_SECONDS, float(crawl_delay))
+
+
+def download_wikipedia_page(force_refresh=False):
+    # Reuse the newest valid saved page unless a refresh was explicitly requested.
+    if not force_refresh:
+        for cached_path in _cached_page_candidates():
+            if not cached_path.is_file() or cached_path.stat().st_size == 0:
+                continue
+            try:
+                cached_html = cached_path.read_text(encoding="utf-8")
+                find_governorates_table(cached_html)
+                print(f"Using cached Wikipedia page: {cached_path.name}")
+                return cached_html
+            except (ValueError, UnicodeDecodeError):
+                continue
+
+    headers = {"User-Agent": USER_AGENT}
+    try:
+        minimum_interval = _robots_crawl_delay(headers)
+        response = _paced_get(
+            WIKIPEDIA_URL,
+            headers,
+            minimum_interval=minimum_interval,
+        )
         response.raise_for_status()
-
     except requests.RequestException as error:
-
         raise RuntimeError(
             f"Failed to download Wikipedia page: {error}"
         ) from error
 
-    # Check downloaded page before saving
-    find_governorates_table(response.text)
-
-    # Save original HTML
-    CACHE_FILE.write_text(
-        response.text,
-        encoding="utf-8"
+    retrieved_at_utc = datetime.now(timezone.utc)
+    # Validate before preserving the downloaded source snapshot.
+    table = find_governorates_table(response.text)
+    governorates = extract_governorates(table)
+    snapshot_path, retrieved_at_utc = timestamped_snapshot_path(
+        RAW_DIR,
+        "wikipedia_governorates",
+        ".html",
+        retrieved_at_utc,
+    )
+    with snapshot_path.open("x", encoding="utf-8") as handle:
+        handle.write(response.text)
+    record_source_snapshot(
+        path=snapshot_path,
+        source_url=WIKIPEDIA_URL,
+        retrieved_at_utc=retrieved_at_utc,
+        rows=len(governorates),
+        notes="Wikipedia governorates page; validated and cached HTML snapshot.",
+        raw_dir=RAW_DIR,
     )
 
-    print("Wikipedia page saved successfully.")
-
+    print(f"Wikipedia source snapshot saved: {snapshot_path.name}")
     return response.text
 
 
@@ -402,6 +456,30 @@ def validate_governorates(df):
         )
 
     print("Data validation passed successfully.")
+
+
+def process_cached_page():
+    """Rebuild governorates from the newest saved HTML without network access."""
+    candidates = _cached_page_candidates()
+    if not candidates:
+        raise FileNotFoundError(
+            f"No saved Wikipedia HTML snapshot found in {RAW_DIR}."
+        )
+
+    cached_path = candidates[0]
+    html = cached_path.read_text(encoding="utf-8")
+    table = find_governorates_table(html)
+    governorates_df = extract_governorates(table)
+    validate_governorates(governorates_df)
+
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    governorates_df.to_csv(
+        OUTPUT_FILE,
+        index=False,
+        encoding="utf-8",
+    )
+    print(f"Rebuilt governorates from saved page: {cached_path.name}")
+    return governorates_df
 
 
 # 10. Main Execution

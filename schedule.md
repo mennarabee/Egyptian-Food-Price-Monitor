@@ -3,16 +3,16 @@
 
 ## 1. Pipeline Execution Schedule
 
-The Egyptian Food Price Monitor pipeline runs in offline mode using locally stored datasets.
+The refresh cycle starts on the first business day of each month at 09:00 Africa/Cairo time. Member 6 (Integration, Validation & Publishing) coordinates the cycle and records whether each source has published a newer release. If a source has not updated, keep its existing snapshot and continue with the latest available data.
 
-| Activity | Schedule |
-|---|---|
-| Raw data collection | According to the source data update cycle |
-| Data cleaning | After new raw data becomes available |
-| Data integration | After successful data cleaning |
-| Data validation | During every pipeline execution |
-| Final dataset generation | After successful validation |
-| Report generation | During every pipeline execution |
+| Order | Responsible role | Monthly action |
+|---|---|---|
+| 1 | Member 1 — FAO Data Collection & Profiling | Check FPMA for a new release. Before replacing current exports, run `python -m src.fao_extraction --archive-current`; manually export the latest available CSVs, then run `python -m src.fao_extraction` to refresh profiling and manifest details. Keep unavailable retrieval times marked unknown. |
+| 2 | Member 2 — World Bank API & Data Extraction | Run `python -m src.world_bank_api` to retrieve both indicators. Resolve any reported failure before continuing. |
+| 3 | Member 3 — Wikipedia Scraping & Text Processing | Refresh the governorate source when needed with `python -m src.wikipedia_scraper`; review the generated metadata and match inputs. |
+| 4 | Member 6 — Integration, Validation & Publishing | After the required raw snapshots are current, run `python -m src.pipeline`. The offline run rebuilds derived inputs, performs cleaning and monthly transformation, then integrates, validates, generates figures, and publishes. Members 4–5 review their generated outputs. |
+
+The offline pipeline reads saved local raw snapshots and does not make external requests. The World Bank and Wikipedia refresh commands are separate source-collection steps; FAO exports remain manual.
 
 ## 2. Pipeline Execution Command
 
@@ -53,6 +53,6 @@ python -m src.pipeline
 
 ## 6. Execution Mode
 
-The pipeline operates offline and reads previously saved intermediate datasets.
+The pipeline operates offline from saved FAO CSV, World Bank JSON, and Wikipedia HTML snapshots. It rebuilds the derived inputs, cleaning, monthly transformation, integration, validation, figures, and published outputs from those local raw files.
 
-No external API requests are required during pipeline execution.
+No external requests are made during `python -m src.pipeline`; source refresh commands are separate.

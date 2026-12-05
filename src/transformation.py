@@ -168,12 +168,15 @@ def calculate_yoy_change(monthly):
     return monthly
 
 
-def transform_data():
+def transform_data(cleaned_df=None):
     """Run the complete transformation process."""
 
-    print("Loading cleaned food-price data...")
-
-    df = load_cleaned_data(INPUT_FILE)
+    if cleaned_df is None:
+        print("Loading cleaned food-price data...")
+        df = load_cleaned_data(INPUT_FILE)
+    else:
+        print("Using cleaned food-price data from the current pipeline run...")
+        df = cleaned_df.copy()
 
     print(f"Loaded {len(df)} records.")
 
@@ -206,6 +209,7 @@ def transform_data():
     print("\nTransformation completed successfully!")
     print(f"Monthly records generated: {len(monthly)}")
     print(f"Output saved to: {OUTPUT_FILE}")
+    return monthly
 
 
 if __name__ == "__main__":

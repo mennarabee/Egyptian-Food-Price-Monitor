@@ -1,5 +1,6 @@
 import pandas as pd
 import pytest
+import requests
 from bs4 import BeautifulSoup
 
 from src import wikipedia_scraper as scraper
@@ -34,6 +35,24 @@ def make_governorates_table():
     </table>
     """
     return BeautifulSoup(html, "html.parser").find("table")
+
+
+def make_wikipedia_page():
+    return (
+        '<html><body><span id="List_of_governorates"></span>'
+        f"{make_governorates_table()}"
+        "</body></html>"
+    )
+
+
+class FakeResponse:
+    def __init__(self, text, status_code=200):
+        self.text = text
+        self.status_code = status_code
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise requests.HTTPError(f"HTTP {self.status_code}")
 
 
 def test_clean_footnotes_removes_reference_markers():
@@ -95,3 +114,106 @@ def test_validate_governorates_accepts_27_valid_rows():
 def test_validate_governorates_rejects_invalid_data(df):
     with pytest.raises(ValueError):
         scraper.validate_governorates(df)
+
+
+def test_download_reuses_valid_cache_without_network(tmp_path, monkeypatch):
+    cached_page = make_wikipedia_page()
+    cache_file = tmp_path / "wikipedia_governorates.html"
+    cache_file.write_text(cached_page, encoding="utf-8")
+    monkeypatch.setattr(scraper, "CACHE_FILE", cache_file)
+    monkeypatch.setattr(scraper, "RAW_DIR", tmp_path)
+    monkeypatch.setattr(
+        scraper.requests,
+        "get",
+        lambda *args, **kwargs: pytest.fail("cache hit must not access network"),
+    )
+
+    assert scraper.download_wikipedia_page() == cached_page
+
+
+def test_download_checks_robots_paces_requests_and_records_snapshot(
+    tmp_path, monkeypatch
+):
+    page = make_wikipedia_page()
+    responses = [
+        FakeResponse("User-agent: *\nAllow: /\n"),
+        FakeResponse(page),
+    ]
+    requests_seen = []
+    sleeps = []
+    monotonic_values = iter([0.0, 0.2, 1.2])
+    monkeypatch.setattr(scraper, "CACHE_FILE", tmp_path / "wikipedia_governorates.html")
+    monkeypatch.setattr(scraper, "RAW_DIR", tmp_path)
+    monkeypatch.setattr(scraper, "_last_request_monotonic", None)
+    monkeypatch.setattr(scraper.time, "monotonic", lambda: next(monotonic_values))
+    monkeypatch.setattr(scraper.time, "sleep", sleeps.append)
+
+    def fake_get(url, headers, timeout):
+        requests_seen.append((url, headers, timeout))
+        return responses.pop(0)
+
+    monkeypatch.setattr(scraper.requests, "get", fake_get)
+
+    result = scraper.download_wikipedia_page()
+
+    assert result == page
+    assert [request[0] for request in requests_seen] == [
+        scraper.ROBOTS_URL,
+        scraper.WIKIPEDIA_URL,
+    ]
+    user_agent = requests_seen[0][1]["User-Agent"]
+    assert user_agent.startswith("EgyptianFoodPriceMonitorBot/")
+    assert user_agent.endswith("Python-requests")
+    assert requests_seen[1][1]["User-Agent"] == user_agent
+    assert len(sleeps) == 1 and sleeps[0] >= 0.8
+
+    snapshots = list(tmp_path.glob("wikipedia_governorates_*.html"))
+    assert len(snapshots) == 1
+    manifest = pd.read_csv(tmp_path / "MANIFEST.csv", encoding="utf-8-sig")
+    row = manifest.loc[manifest["file"].eq(snapshots[0].name)].iloc[0]
+    assert row["retrieval_time_status"] == "recorded_at_fetch"
+    assert row["rows"] == 2
+    assert str(row["retrieved_at_utc"]).endswith("+00:00")
+
+
+def test_disallowed_robots_rule_prevents_page_request(tmp_path, monkeypatch):
+    calls = []
+    monkeypatch.setattr(scraper, "CACHE_FILE", tmp_path / "wikipedia_governorates.html")
+    monkeypatch.setattr(scraper, "RAW_DIR", tmp_path)
+    monkeypatch.setattr(scraper, "_last_request_monotonic", None)
+    monkeypatch.setattr(scraper.time, "sleep", lambda _seconds: None)
+    monkeypatch.setattr(scraper.time, "monotonic", lambda: 10.0)
+
+    def fake_get(url, headers, timeout):
+        calls.append(url)
+        return FakeResponse(
+            "User-agent: *\nDisallow: /wiki/Subdivisions_of_Egypt\n"
+        )
+
+    monkeypatch.setattr(scraper.requests, "get", fake_get)
+
+    with pytest.raises(RuntimeError, match="robots.txt disallows"):
+        scraper.download_wikipedia_page()
+
+    assert calls == [scraper.ROBOTS_URL]
+    assert not list(tmp_path.glob("wikipedia_governorates_*.html"))
+
+
+def test_robots_http_error_fails_closed(tmp_path, monkeypatch):
+    monkeypatch.setattr(scraper, "CACHE_FILE", tmp_path / "wikipedia_governorates.html")
+    monkeypatch.setattr(scraper, "RAW_DIR", tmp_path)
+    monkeypatch.setattr(scraper, "_last_request_monotonic", None)
+    monkeypatch.setattr(scraper.time, "monotonic", lambda: 1.0)
+    monkeypatch.setattr(scraper.time, "sleep", lambda _seconds: None)
+    calls = []
+
+    def fake_get(url, headers, timeout):
+        calls.append(url)
+        return FakeResponse("", status_code=403)
+
+    monkeypatch.setattr(scraper.requests, "get", fake_get)
+
+    with pytest.raises(RuntimeError, match="Could not verify Wikipedia robots.txt"):
+        scraper.download_wikipedia_page()
+
+    assert calls == [scraper.ROBOTS_URL]

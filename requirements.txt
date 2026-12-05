@@ -1,6 +1,6 @@
-pandas
-pytest
-beautifulsoup4
-requests
-matplotlib
-PyYAML
+pandas==3.1.1
+pytest==9.2.0
+beautifulsoup4==4.15.0
+requests==2.34.2
+matplotlib==3.11.2
+PyYAML==6.0.4

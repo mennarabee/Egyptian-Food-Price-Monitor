@@ -1,6 +1,6 @@
 import pandas as pd
 
-from src.cleaning_modules.auditing import CleaningAudit
+from src.cleaning_modules.auditing import CHANGELOG_COLUMNS, CleaningAudit
 from src.cleaning_modules.config import (
     COMMODITY_UNITS,
     INTERIM_DIR,
@@ -120,7 +120,10 @@ def export_results(df, original_df, audit: CleaningAudit):
         ),
         after_example=audit.first_example(rejected_df),
     )
-    pd.DataFrame(audit.changelog_for_export()).to_csv(
+    pd.DataFrame(
+        audit.changelog_for_export(),
+        columns=CHANGELOG_COLUMNS,
+    ).to_csv(
         REPORTS_DIR / "cleaning_changelog.csv",
         index=False,
     )
@@ -142,3 +145,4 @@ def export_results(df, original_df, audit: CleaningAudit):
     print("\nStandardized units:")
     print(cleaned_df["unit"].value_counts())
     print("\nOutput files exported successfully.")
+    return cleaned_df

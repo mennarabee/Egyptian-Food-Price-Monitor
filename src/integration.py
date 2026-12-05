@@ -22,9 +22,9 @@ INFLATION_FILE = INTERIM_DIR / "inflation.csv"
 EXCHANGE_RATE_FILE = INTERIM_DIR / "exchange_rate.csv"
 
 
-def load_integration_data(config):
+def load_integration_data(config, generated_data=None):
     """
-    Load all datasets using paths defined in config.yaml.
+    Load configured datasets, using current-run DataFrames when supplied.
     """
 
     interim_dir = PROJECT_ROOT / config["paths"]["interim_data"]
@@ -39,8 +39,17 @@ def load_integration_data(config):
     }
 
     datasets = {}
+    generated_data = generated_data or {}
 
     for name, file_path in input_files.items():
+        if name in generated_data:
+            dataframe = generated_data[name]
+            if not isinstance(dataframe, pd.DataFrame):
+                raise TypeError(
+                    f"Generated integration input {name} must be a DataFrame."
+                )
+            datasets[name] = dataframe.copy()
+            continue
 
         if not file_path.exists():
             raise FileNotFoundError(
@@ -188,6 +197,12 @@ def merge_market_governorates(merged, datasets):
 
     result = merged.copy()
     market_review = datasets["market_review"].copy()
+    market_review["matched_governorate"] = (
+        market_review["matched_governorate"]
+        .astype("string")
+        .str.strip()
+        .replace("", pd.NA)
+    )
 
     governorate_names = set(
         datasets["governorates"]["governorate"]

@@ -52,7 +52,7 @@ def main():
     cleaned_df = detect_outliers(cleaned_df, audit)
     print("10. Outliers detected.")
 
-    export_results(cleaned_df, long_df, audit)
+    return export_results(cleaned_df, long_df, audit)
 
 
 if __name__ == "__main__":
