@@ -58,6 +58,7 @@ print("API session configured successfully!")
 # 2. API DATA EXTRACTION
 # =====================================
 
+
 def fetch_indicator(indicator_code):
 
     all_records = []
@@ -119,6 +120,8 @@ def fetch_indicator(indicator_code):
     return all_records, raw_pages
 
 
+
+
 # =====================================
 # 3. SAVE RAW API DATA
 # =====================================
@@ -137,14 +140,11 @@ def save_raw_data(name, raw_pages):
 
     print(f"Raw data saved: {file_path}")
 
-    # Return the saved file path
-    return file_path
 
 
 # =====================================
 # 4. CONVERT JSON TO CSV
 # =====================================
-
 def process_data(name, indicator_code, records):
 
     # Define indicator units
@@ -226,3 +226,5 @@ if __name__ == "__main__":
             print(f"Error processing {name}: {error}")
 
     print("\nAll data extraction completed!")
+
+
