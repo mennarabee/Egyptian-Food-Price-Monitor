@@ -54,6 +54,7 @@ def prepare_dates(df):
 
     df["Date"] = pd.to_datetime(
         df["Date"],
+        format="%Y-%m-%d",
         errors="coerce"
     )
 
