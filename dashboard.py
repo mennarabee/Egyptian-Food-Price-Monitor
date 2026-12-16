@@ -114,7 +114,7 @@ def read_csv_preview(filename, folder=REPORTS_DIR, limit=100):
             style_cell={
                 "textAlign": "left",
                 "padding": "10px",
-                "fontFamily": "Arial, sans-serif",
+                "fontFamily": 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
                 "fontSize": "12px",
                 "minWidth": "110px",
                 "maxWidth": "260px",
@@ -260,21 +260,21 @@ def find_report_file(patterns):
 
 COLORS = {
     "background": "#f4f7fb",
-    "sidebar": "#111827",
+    "sidebar": "#101b33",
     "primary": "#2563eb",
-    "text": "#1e293b",
-    "muted": "#64748b",
+    "text": "#17233b",
+    "muted": "#68758d",
     "white": "#ffffff",
-    "border": "#e2e8f0",
-    "accent": "#dbeafe",
+    "border": "#e6ebf2",
+    "accent": "#eaf1ff",
 }
 
 CARD_STYLE = {
     "backgroundColor": COLORS["white"],
-    "padding": "22px",
-    "borderRadius": "14px",
+    "padding": "24px",
+    "borderRadius": "18px",
     "border": f"1px solid {COLORS['border']}",
-    "boxShadow": "0 3px 12px rgba(15, 23, 42, 0.045)",
+    "boxShadow": "0 8px 28px rgba(26, 43, 77, 0.055)",
     "minWidth": "0",
 }
 
@@ -1134,59 +1134,165 @@ app.index_string = """
         {%favicon%}
         {%css%}
         <style>
+            :root {
+                --ink: #17233b;
+                --muted: #68758d;
+                --line: #e6ebf2;
+                --surface: #ffffff;
+                --canvas: #f4f7fb;
+                --blue: #2563eb;
+                --blue-soft: #eaf1ff;
+                --teal: #0f9f91;
+            }
             * { box-sizing: border-box; }
-            body { margin: 0; background: #f4f7fb; }
-            button { transition: background-color .18s ease, color .18s ease; }
-            button:hover { background-color: #263449 !important; color: #ffffff !important; }
+            html { scroll-behavior: smooth; }
+            body {
+                margin: 0;
+                background: var(--canvas);
+                color: var(--ink);
+                font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+                -webkit-font-smoothing: antialiased;
+            }
+            button, input, select { font: inherit; }
+            button { transition: background .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease; }
+            button:focus-visible, summary:focus-visible {
+                outline: 3px solid rgba(37, 99, 235, .3);
+                outline-offset: 3px;
+            }
+            ::selection { background: #dbeafe; color: #17233b; }
+            ::-webkit-scrollbar { width: 9px; height: 9px; }
+            ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 20px; }
+            ::-webkit-scrollbar-track { background: transparent; }
+
+            #dashboard-layout { background: var(--canvas); }
+            #project-sidebar {
+                background: linear-gradient(180deg, #14213d 0%, #101b33 55%, #0c172d 100%) !important;
+                box-shadow: 8px 0 30px rgba(15, 29, 55, .08);
+                position: sticky;
+                top: 0;
+                height: 100vh;
+                overflow-y: auto;
+            }
+            #project-sidebar h2 { letter-spacing: .08em !important; }
+            #project-sidebar .nav-button {
+                border: 1px solid transparent !important;
+                border-radius: 11px !important;
+                padding: 12px 14px !important;
+                color: #c3cde0 !important;
+                font-weight: 550;
+                letter-spacing: .01em;
+            }
+            #project-sidebar .nav-button:hover {
+                background: rgba(255,255,255,.09) !important;
+                color: #fff !important;
+                transform: translateX(3px);
+            }
+            #project-sidebar .nav-button:active { transform: translateX(1px); }
+
+            #dashboard-layout > div:last-child { min-width: 0; }
+            #dashboard-layout > div:last-child > div:first-child {
+                position: sticky;
+                top: 0;
+                z-index: 10;
+                box-shadow: 0 5px 22px rgba(26, 43, 77, .035);
+                backdrop-filter: blur(12px);
+            }
+            #dashboard-layout > div:last-child > div:first-child h2 {
+                font-weight: 750;
+                letter-spacing: -.035em;
+            }
+            #page-content { max-width: 1700px; margin: 0 auto; }
+            #page-content h2 { font-weight: 750; letter-spacing: -.04em; }
+            #page-content h3, #page-content h4 { font-weight: 720; letter-spacing: -.02em; }
+            #page-content p { overflow-wrap: anywhere; }
+
             .metrics-grid {
                 display: grid;
                 grid-template-columns: repeat(4, minmax(0, 1fr));
-                gap: 16px;
-                margin-bottom: 25px;
+                gap: 18px;
+                margin-bottom: 28px;
             }
+            .metrics-grid > div {
+                position: relative;
+                overflow: hidden;
+                min-height: 145px;
+                border-radius: 18px !important;
+                box-shadow: 0 8px 28px rgba(26, 43, 77, .055) !important;
+                transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+            }
+            .metrics-grid > div:before {
+                content: "";
+                position: absolute;
+                inset: 0 auto 0 0;
+                width: 4px;
+                background: linear-gradient(180deg, var(--blue), var(--teal));
+            }
+            .metrics-grid > div:hover,
+            .source-grid > div:hover,
+            .figures-grid > div:hover,
+            #page-content > div[style*="box-shadow"]:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 15px 36px rgba(26, 43, 77, .09) !important;
+                border-color: #d5dfed !important;
+            }
+            .metrics-grid h2 { font-weight: 780 !important; letter-spacing: -.045em; }
+
             .source-grid {
                 display: grid;
                 grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 16px;
+                gap: 18px;
             }
+            .source-grid > div { border-radius: 18px !important; transition: .22s ease; }
             .figures-grid {
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 20px;
-                margin-bottom: 20px;
+                margin-bottom: 24px;
             }
+            .figures-grid > div {
+                border-radius: 18px !important;
+                overflow: hidden;
+                transition: .22s ease;
+            }
+            .figures-grid img { border: 1px solid #edf1f6; border-radius: 12px !important; }
             .summary-grid {
                 display: grid;
                 grid-template-columns: repeat(4, minmax(0, 1fr));
                 gap: 12px;
             }
             .summary-item {
-                background: #f8fafc;
-                border: 1px solid #e2e8f0;
-                border-radius: 9px;
-                padding: 14px;
-                color: #475569;
+                background: linear-gradient(145deg, #f8faff, #f2f6fc);
+                border: 1px solid var(--line);
+                border-radius: 13px;
+                padding: 16px;
+                color: var(--muted);
                 font-size: 13px;
+                transition: transform .2s ease, border-color .2s ease;
             }
+            .summary-item:hover { transform: translateY(-2px); border-color: #cbdaf3; }
             .summary-item strong {
                 display: block;
-                color: #1e293b;
-                font-size: 22px;
+                color: var(--ink);
+                font-size: 24px;
+                font-weight: 750;
                 margin-bottom: 5px;
             }
-            @media (max-width: 1000px) {
+            .dash-table-container { overflow: hidden; }
+            details summary { color: var(--ink); transition: color .2s ease; }
+            details summary:hover { color: var(--blue); }
+            a { color: var(--blue); }
+
+            @media (max-width: 1100px) {
                 .source-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-                .metrics-grid, .summary-grid {
-                    grid-template-columns: repeat(2, minmax(0, 1fr));
-                }
+                .metrics-grid, .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             }
             @media (max-width: 700px) {
-                #dashboard-layout {
-                    flex-direction: column !important;
-                }
+                #dashboard-layout { flex-direction: column !important; }
                 #project-sidebar {
+                    position: relative;
                     width: 100% !important;
                     min-width: 0 !important;
+                    height: auto;
                     min-height: auto !important;
                     padding: 14px !important;
                 }
@@ -1194,9 +1300,24 @@ app.index_string = """
                     width: auto !important;
                     display: inline-block !important;
                     margin: 4px !important;
+                    padding: 10px 12px !important;
                 }
+                #dashboard-layout > div:last-child > div:first-child {
+                    position: relative;
+                    padding: 18px 20px !important;
+                }
+                #page-content { padding: 0 16px 24px !important; }
                 .metrics-grid, .summary-grid, .source-grid, .figures-grid {
                     grid-template-columns: 1fr;
+                    gap: 14px;
+                }
+                .metrics-grid > div { min-height: 125px; }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                *, *:before, *:after {
+                    scroll-behavior: auto !important;
+                    transition-duration: .01ms !important;
+                    animation-duration: .01ms !important;
                 }
             }
         </style>
@@ -1335,7 +1456,7 @@ app.layout = html.Div(
     style={
         "display": "flex",
         "alignItems": "stretch",
-        "fontFamily": "Arial, sans-serif",
+        "fontFamily": 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
         "minHeight": "100vh",
         "margin": "0",
     },
